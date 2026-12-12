@@ -21,8 +21,8 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Deno test (Edge Function crisis check)
-        run: deno test --allow-read=supabase/functions/_shared supabase/functions/_shared/crisis_test.ts
+      - name: Deno test (Edge Function crisis check and body validation)
+        run: deno test --allow-read=supabase/functions/_shared supabase/functions/_shared/
 
   build-test:
     runs-on: ubuntu-latest
