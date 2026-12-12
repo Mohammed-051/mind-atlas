@@ -1,0 +1,236 @@
+{
+  "viewport": {
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "devicePixelRatio": 2
+  },
+  "fonts": {
+    "faces": [
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Material Symbols Rounded",
+        "weight": "400",
+        "status": "loaded"
+      }
+    ],
+    "computed": [
+      {
+        "el": "body",
+        "fontFamily": "\"Source Sans 3\", Roboto, system-ui, sans-serif",
+        "first": "Source Sans 3",
+        "loaded": true
+      },
+      {
+        "el": "div.zone:nth-of-type(2)>header.topbar>div.hello>h1",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "h2#h-checkin",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "h2#h-week",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "h2#h-more",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      }
+    ]
+  },
+  "horizontalOverflow": {
+    "page": false,
+    "scrollWidth": 360,
+    "elements": []
+  },
+  "clippedText": [],
+  "contrast": {
+    "checked": 67,
+    "failures": []
+  },
+  "tapTargets": [],
+  "unnamedControls": [],
+  "images": []
+}

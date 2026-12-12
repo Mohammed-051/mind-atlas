@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=auto_stories,chat_bubble,edit_note,home,insights,send,support&amp;display=block">
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; scrollbar-color: var(--outline-soft) transparent; }
+body {
+  min-height: 100vh;
+  padding-top: var(--inset-top);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+  background-color: var(--sky-base);
+  background-image: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-base) 100%);
+  background-repeat: no-repeat;
+}
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; z-index: -1; background: radial-gradient(ellipse 100% 100% at 50% 100%, var(--horizon), transparent); }
+::selection { background: var(--selection); color: var(--on-selection); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; left: -9999px; top: auto; white-space: nowrap; }
+.ic {
+  font-family: "Material Symbols Rounded"; font-weight: var(--fw-regular); font-style: normal;
+  font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  display: inline-block; font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; -webkit-font-smoothing: antialiased;
+}
+
+/* top app bar */
+.topbar { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 64px; padding: var(--sp-2) var(--sp-4); }
+.hello { flex: 1; min-width: 0; }
+h1 { font-family: var(--font-voice); font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--fw-semibold); text-wrap: balance; }
+.sub { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.help {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--target); padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-3);
+  border: 1px solid var(--edge); border-radius: var(--r-pill); background: transparent;
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.help .ic { font-size: 22px; color: var(--ink-2); }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 48px; padding: var(--sp-3) var(--sp-6);
+  border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary);
+  font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold);
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.btn:disabled { background: var(--disabled-fill); color: var(--disabled-ink); cursor: not-allowed; }
+
+/* bottom navigation (same as Home) */
+.bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: var(--inset-bottom); background: var(--nav); border-top: 1px solid var(--outline-soft); }
+.bottomnav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.bottomnav li { flex: 1; min-width: 0; }
+.bottomnav a { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 80px; padding: var(--sp-3) 0 var(--sp-4); }
+.bottomnav .pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; transition: background var(--dur-base) var(--ease-out); }
+.bottomnav .lbl { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-medium); color: var(--ink-2); }
+.bottomnav [aria-current="page"] .pill { background: var(--surface-hover); }
+.bottomnav [aria-current="page"] .ic { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.bottomnav [aria-current="page"] .lbl { color: var(--ink); font-weight: var(--fw-bold); }
+@media (hover: hover) {
+  .help:hover { background: var(--surface); }
+  .btn:hover:not(:disabled) { background: var(--primary-hover); }
+  .bottomnav a:hover .pill { background: var(--surface-high); }
+  .bottomnav [aria-current="page"]:hover .pill { background: var(--surface-hover); }
+}
+.help:active { transform: scale(0.98); background: var(--surface-high); }
+.btn:active:not(:disabled) { background: var(--primary-press); transform: scale(0.985); }
+
+/* chat */
+body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding-bottom: calc(80px + var(--inset-bottom)); }
+.thread { flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; overflow-y: auto; padding: 0 var(--sp-4); }
+.log { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-2) 0 var(--sp-4); }
+.day { display: flex; align-items: center; gap: var(--sp-3); font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); }
+.day::after { content: ""; flex: 1; height: 1px; background: var(--outline-soft); }
+.msg { display: flex; flex-direction: column; gap: var(--sp-1); max-width: 88%; }
+[hidden] { display: none !important; }
+.msg.ai { align-items: flex-start; }
+.msg.me { align-self: flex-end; align-items: flex-end; }
+.bubble { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--surface); font-family: var(--font-voice); font-size: var(--fs-read); line-height: var(--lh-read); text-wrap: pretty; }
+.me .bubble { background: var(--surface-high); font-family: var(--font-ui); border-bottom-right-radius: var(--r-s); }
+/* assistant replies are unboxed text on the sky; only the user's words sit in a bubble */
+.ai .bubble { padding: 0; border-radius: 0; background: transparent; }
+.meta { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); }
+.typing .bubble { display: flex; gap: 6px; align-items: center; min-height: 24px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2); animation: soft 1.6s var(--ease-std) infinite; }
+.dot:nth-child(2) { animation-delay: 0.25s; } .dot:nth-child(3) { animation-delay: 0.5s; }
+@keyframes soft { 0%, 70%, 100% { opacity: 0.35; } 35% { opacity: 1; } }
+
+.compose { padding: var(--sp-2) var(--sp-4) 0; }
+.note { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.note a { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--sp-3); border-radius: var(--r-pill); font-weight: var(--fw-semibold); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.note a:hover { background: var(--surface); }
+.row { display: flex; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-2); }
+.row input {
+  flex: 1; min-width: 0; min-height: 48px; padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--edge); border-radius: var(--r-pill); background: var(--surface); caret-color: var(--caret);
+  font-size: var(--fs-body);
+  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
+}
+.row input::placeholder { color: var(--ink-3); opacity: 1; }
+.row input:focus { outline: none; border-color: var(--focus); background: var(--surface-high); }
+.send { flex: none; width: var(--target); height: var(--target); padding: var(--sp-3); border-radius: 50%; }
+@media (max-width: 380px) {
+  .topbar, .thread, .compose { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .help { padding-right: var(--sp-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .dot { opacity: 0.8; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="hello">
+    <h1>Mind Atlas</h1>
+    <p class="sub" role="status" aria-live="polite">Writing a reply</p>
+  </div>
+  <a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+</header>
+
+<main class="thread">
+  <div class="log">
+    <h2 class="day">Today</h2>
+    <article class="msg me"><p class="bubble"><span class="sr">You said: </span>I barely slept and I feel like everything is piling up. I don't even know where to start.</p><p class="meta">You, <time datetime="21:31">9:31 pm</time></p></article>
+    <article class="msg ai"><p class="bubble"><span class="sr">Mind Atlas said: </span>That sounds exhausting. When sleep goes missing, everything can feel heavier than it really is, and it makes sense that you feel overwhelmed. What feels like the biggest weight on you right now?</p><p class="meta">Mind Atlas, <time datetime="21:31">9:31 pm</time></p></article>
+    <article class="msg me"><p class="bubble"><span class="sr">You said: </span>Work, mostly. There's a deadline and I keep going over it in my head at night.</p><p class="meta">You, <time datetime="21:33">9:33 pm</time></p></article>
+    <article class="msg ai"><p class="bubble"><span class="sr">Mind Atlas said: </span>Thank you for telling me. Going over things at night is something a lot of people do when they are under pressure, and it isn't a sign that you are failing. One small thing you could try tonight is writing the three things on your mind on paper before bed, so your head doesn't have to hold them. Would that feel doable?</p><p class="meta">Mind Atlas, <time datetime="21:33">9:33 pm</time></p></article>
+    <article class="msg me"><p class="bubble"><span class="sr">You said: </span>Maybe. I just feel like I'm not coping very well.</p><p class="meta">You, <time datetime="21:40">9:40 pm</time></p></article>
+    <div class="msg ai typing" aria-hidden="true"><p class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></p></div>
+  </div>
+</main>
+
+<footer class="compose">
+  <p class="note">If you need someone right now <a href="#emergency">Get help</a></p>
+  <form class="row" onsubmit="return false">
+    <label class="sr" for="msg">Message</label>
+    <input id="msg" type="text" placeholder="Write a message" autocomplete="off" enterkeyhint="send">
+    <button class="btn send" type="submit" disabled aria-label="Send message" title="Send message"><span class="ic" aria-hidden="true">send</span></button>
+  </form>
+</footer>
+
+<nav class="bottomnav" aria-label="Main">
+  <ul>
+    <li><a href="#home"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></a></li>
+    <li><a href="#chat" aria-current="page"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></a></li>
+    <li><a href="#journal"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></a></li>
+    <li><a href="#library"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></a></li>
+    <li><a href="#insights"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></a></li>
+  </ul>
+</nav>
+<script>
+/* Mockup only: earlier messages are scrolled out of view, so drop whole messages from the top until the thread fits and a message boundary sits at its top edge. */
+(function () {
+  var t = document.querySelector('.thread'), l = t.querySelector('.log'), k = Array.prototype.slice.call(l.children, 1);
+  function fit() { k.forEach(function (n) { n.hidden = false; }); l.children[0].hidden = false; var i = 0; while (l.offsetHeight > t.clientHeight && i < k.length - 1) { k[i++].hidden = true; } if (i) l.children[0].hidden = false; }
+  document.fonts.ready.then(fit); window.addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>

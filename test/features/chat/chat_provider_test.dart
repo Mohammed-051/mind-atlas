@@ -1,13 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mindmentor/features/chat/chat_provider.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('Crisis Intervention Protocol', () {
     late ProviderContainer container;
     late ChatNotifier notifier;
 
     setUp(() {
+      FlutterSecureStorage.setMockInitialValues({});
       container = ProviderContainer();
       notifier = container.read(chatProvider.notifier);
     });
@@ -97,10 +101,11 @@ void main() {
       });
 
       test('sendMessage does nothing when chat is locked', () async {
-        notifier.lockChat();
+        await notifier.lockChat();
 
         // Attempting to send should be a no-op
-        await notifier.sendMessage('This should not send');
+        final result = await notifier.sendMessage('This should not send');
+        expect(result, SendResult.ignored);
 
         // Only state should be locked, no messages added
         final state = container.read(chatProvider);

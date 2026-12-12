@@ -1,0 +1,107 @@
+/* Mind Atlas design tokens. Source: almanac direction, with the judge-panel grafts.
+   Every screen links this file. Screens add no raw hex; new roles are proposed back to the Manager. */
+:root {
+  color-scheme: dark;
+
+  /* ground: the night sky, lightest at the top */
+  --sky-top: #20246b;
+  --sky-mid: #151848;
+  --sky-base: #0f1137;
+  --horizon: #f8a98729;
+  --plate: #0a0c28;
+  --nav: #141850;
+
+  /* surfaces on the ground */
+  --surface: #1f2568;
+  --surface-high: #252b75;
+  --surface-hover: #2d3485;
+  --outline: #7a82d2;
+  --outline-soft: #363c8e;
+  --edge: #6f77ca;          /* 1 px edge on every control; 3.39:1 on sky and surface (non-text minimum 3:1) */
+
+  /* ink */
+  --ink: #f1eefa;
+  --ink-2: #c4c7ee;
+  --ink-3: #a5a9dc;
+
+  /* action */
+  --primary: #a9a2e6;       /* dimmed for dark rooms (Gemini review): 7.51:1 with on-primary */
+  --primary-hover: #b8b2ee;
+  --primary-press: #9a93da;
+  --on-primary: #12143f;
+  --disabled-fill: #232970;
+  --disabled-ink: #858ac4;
+  --focus: #f1eefa;
+  --selection: #4b52b8;
+  --on-selection: #ffffff;
+  --caret: #cfcbfa;
+
+  /* status: always paired with an icon and words */
+  --error: #ffb4ab;
+  --on-error: #3d0a12;
+
+  /* mood: five stars that differ in lightness (L* 96, 86, 76, 64, 54) */
+  --mood-great: #fff4c2;
+  --mood-good: #ffcf7a;
+  --mood-okay: #f8a987;
+  --mood-low: #d67fb2;
+  --mood-rough: #7f72e0;
+  --halo-strength: 0.38;
+  --constellation: #c4c7ee8c;
+
+  /* type */
+  --font-voice: "Literata", Georgia, "Times New Roman", serif;
+  --font-ui: "Source Sans 3", "Roboto", system-ui, sans-serif;
+  --fs-meta: 12px;
+  --lh-meta: 16px;
+  --fs-label: 14px;
+  --lh-label: 20px;
+  --fs-body: 15px;
+  --lh-body: 22px;
+  --fs-read: 16px;          /* journal and chat reading text */
+  --lh-read: 24px;
+  --fs-title: 18px;
+  --lh-title: 24px;
+  --fs-hero: 24px;          /* the one question or heading that leads a screen */
+  --lh-hero: 30px;
+  --fs-figure: 40px;        /* breathing count, Insights averages: Literata tabular figures */
+  --lh-figure: 44px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* space (4 px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --inset-top: 28px;
+  --inset-bottom: 16px;
+  --target: 48px;
+
+  /* radii */
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 20px;
+  --r-pill: 999px;
+
+  /* elevation: flat by default; only sheets, menus and dialogs lift */
+  --elev-0: none;
+  --elev-sheet: 0 4px 16px #00000066;
+
+  /* motion */
+  --dur-press: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-line: 360ms;
+  --dur-star: 620ms;
+  --dur-breath: 4000ms;     /* one box-breathing phase */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
+}

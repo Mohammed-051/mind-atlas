@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+
+  /* ground and surfaces: the sky from zenith to the lit horizon */
+  --zenith: #0A0C24;
+  --sky-1: #11153A;
+  --sky-2: #1A2058;
+  --sky-3: #272F7C;
+  --hairline: #2D3478;
+
+  /* the committed blue-hour field */
+  --dusk-top: #151B66;
+  --dusk-mid: #232E8A;
+  --dusk-bottom: #3342A8;
+  --glow: #FF8C78;
+  --glow-rgb: 255 140 120;
+  --zenith-rgb: 10 12 36;
+  --starlight-rgb: 242 240 255;
+  --horizon-rgb: 255 203 138;
+  --night-plate: rgb(var(--zenith-rgb) / 0.58);
+  --night-plate-hover: rgb(var(--zenith-rgb) / 0.72);
+  --field-sky: linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk-mid) 58%, var(--dusk-bottom) 100%);
+  --field-glow: radial-gradient(120% 62% at 78% 114%, rgb(var(--glow-rgb) / 0.3) 0%, rgb(var(--glow-rgb) / 0.15) 38%, transparent 72%);
+  --night-band: linear-gradient(180deg, var(--zenith) 0%, var(--sky-1) 52%, var(--sky-2) 100%);
+
+  /* text */
+  --starlight: #F2F0FF;
+  --dusk-text: #BDC1EE;
+  --dusk-dim: #A3A8E0;
+  --attention: #FFA3B8;
+
+  /* action and focus */
+  --horizon: #FFCB8A;
+  --horizon-hover: #FFD9A8;
+  --horizon-pressed: #EEB270;
+  --on-horizon: #160F3A;
+  --outline: #9CA2EC;
+  --focus: #FFF2D6;
+  --selection-bg: #FFD9A8;
+  --selection-text: #160F3A;
+
+  /* five moods, one ladder, lightness rises with the mood */
+  --mood-great: #FFF0BF;
+  --mood-good: #FFC196;
+  --mood-okay: #EC9CCB;
+  --mood-low: #A48CEC;
+  --mood-rough: #6872DE;
+
+  /* type */
+  --font-ui: "Urbanist", "Segoe UI", system-ui, sans-serif;
+  --fs-caption: 13px;
+  --lh-caption: 18px;
+  --fs-label: 14px;
+  --lh-label: 20px;
+  --fs-body: 16px;
+  --lh-body: 24px;
+  --fs-title: 18px;
+  --lh-title: 24px;
+  --fs-title-large: 22px;
+  --lh-title-large: 28px;
+  --fs-headline: 30px;
+  --lh-headline: 34px;
+  --fs-display: 36px;
+  --lh-display: 40px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* spacing, 4 px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* layout */
+  --inset-top: 28px;
+  --inset-bottom: 16px;
+  --nav-height: 80px;
+  --touch: 48px;
+
+  /* elevation: flat by default, raised only for sheets, dialogs, menus */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgb(3 4 20 / 0.5);
+  --elev-2: 0 6px 16px rgb(3 4 20 / 0.45), 0 1px 3px rgb(3 4 20 / 0.4);
+
+  /* motion */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-medium: 240ms;
+  --dur-travel: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=air,auto_stories,chat_bubble,chevron_right,edit_note,error,home,insights,support&amp;display=block">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; }
+body { padding: var(--inset-top) var(--sp-4) var(--sp-8); font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-body); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); background: var(--sky-mid); }
+.ic { font-family: "Material Symbols Rounded"; font-size: 24px; line-height: 1; font-style: normal; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+a { color: inherit; text-decoration: none; }
+h1 { font-family: var(--font-voice); font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--fw-semibold); margin-bottom: var(--sp-2); }
+h2 { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); margin: var(--sp-7) 0 var(--sp-3); }
+.cap { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); margin: var(--sp-3) 0 var(--sp-1); }
+.intro { color: var(--ink-2); font-size: var(--fs-label); line-height: var(--lh-label); }
+.grid { display: grid; gap: var(--sp-3); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+
+/* buttons */
+.btn { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; min-height: 48px; padding: var(--sp-2) var(--sp-6); border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font: inherit; font-weight: var(--fw-bold); }
+.btn.tonal { background: var(--surface-high); color: var(--ink); border: 1px solid var(--edge); }
+.btn.text { background: transparent; color: var(--primary); }
+.btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--outline); }
+.cm { display: flex; flex-direction: column; gap: var(--sp-1); max-width: 88%; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); }
+.cm p:first-child { font-family: var(--font-voice); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink); }
+.cm.me { align-self: flex-end; align-items: flex-end; }
+.cm.me p:first-child { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); border-bottom-right-radius: var(--r-s); background: var(--surface-high); font-family: var(--font-ui); }
+.thread { display: flex; flex-direction: column; gap: var(--sp-4); }
+.btn.hover { background: var(--primary-hover); }
+.btn.press { background: var(--primary-press); transform: scale(0.985); }
+.btn:disabled { background: var(--disabled-fill); color: var(--disabled-ink); border-color: transparent; }
+.focus, .btn.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.help { display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 0 var(--sp-4) 0 var(--sp-3); border: 1px solid var(--outline); border-radius: var(--r-pill); background: var(--surface); font: inherit; font-size: var(--fs-label); font-weight: var(--fw-semibold); color: var(--ink); }
+.help .ic { font-size: 22px; }
+.avatar { width: var(--target); height: var(--target); border-radius: 50%; border: 1px solid var(--outline); background: var(--surface-high); font-family: var(--font-voice); font-size: var(--fs-title); font-weight: var(--fw-semibold); color: var(--ink); }
+
+/* mood tiles */
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-height: 66px; padding: var(--sp-2); border: 1px solid var(--edge); border-radius: var(--r-m); background: var(--surface); color: var(--ink-2); font: inherit; font-size: var(--fs-label); font-weight: var(--fw-medium); }
+.tile i { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--m); box-shadow: 0 0 0 4px color-mix(in srgb, var(--m) 22%, transparent); }
+.m5 { --m: var(--mood-great); } .m4 { --m: var(--mood-good); } .m3 { --m: var(--mood-okay); } .m2 { --m: var(--mood-low); } .m1 { --m: var(--mood-rough); }
+.tile.sel { background: var(--surface-high); border-color: var(--m); box-shadow: inset 0 0 0 1px var(--m); color: var(--ink); font-weight: var(--fw-bold); }
+.tile.off { opacity: 0.45; }
+.tile.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* fields */
+.field { position: relative; }
+.field .in { min-height: 56px; padding: 22px var(--sp-4) 6px; border: 1px solid var(--edge); border-bottom: 2px solid var(--outline); border-radius: var(--r-s); background: var(--surface); color: var(--ink); }
+.field .lab { position: absolute; left: var(--sp-4); top: 8px; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); }
+.field .ph { color: var(--ink-3); }
+.field.focused .in { border-color: var(--focus); background: var(--surface-high); }
+.field.err .in { border-color: var(--error); }
+.field.off .in { opacity: 0.45; }
+.msg { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-1); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--error); }
+.msg .ic { font-size: 18px; }
+
+/* list rows */
+.next { list-style: none; padding: 0; }
+.next li + li { border-top: 1px solid var(--outline-soft); }
+.row { display: flex; align-items: center; gap: var(--sp-4); min-height: 52px; padding: 6px var(--sp-2); border-radius: var(--r-m); }
+.row .lead { color: var(--primary); }
+.row .txt { flex: 1; min-width: 0; }
+.row .t { display: block; font-weight: var(--fw-semibold); }
+.row .s { display: block; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.row .chev { color: var(--ink-3); }
+.row.hover { background: var(--surface); }
+.row.sel { background: var(--surface-high); }
+.row.off { opacity: 0.45; }
+.row.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* nav */
+.bar { background: var(--nav); border-top: 1px solid var(--outline-soft); border-radius: var(--r-m); }
+.bar ul { display: flex; list-style: none; padding: 0; }
+.bar li { flex: 1; min-width: 0; }
+.bar .it { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 80px; padding: var(--sp-3) 0 var(--sp-4); }
+.bar .pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; }
+.bar .lbl { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-medium); color: var(--ink-2); }
+.bar .cur .pill { background: var(--surface-hover); }
+.bar .cur .ic { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.bar .cur .lbl { color: var(--ink); font-weight: var(--fw-bold); }
+.bar .it.focus { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r-m); }
+.bar .it.off { opacity: 0.45; }
+
+/* top bar */
+.topbar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; }
+.topbar .hello { flex: 1; min-width: 0; }
+.topbar .g { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); }
+.topbar .d { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+
+/* strip */
+.plate { padding: var(--sp-2); border: 1px solid var(--outline-soft); border-radius: var(--r-l); background: var(--plate); }
+.plate svg { display: block; width: 100%; height: auto; }
+.nights { display: grid; grid-template-columns: repeat(7, 1fr); list-style: none; padding: 0; text-align: center; }
+.nights .w { display: block; font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-semibold); color: var(--ink-2); }
+.nights .w.none { color: var(--ink-3); font-weight: var(--fw-medium); }
+.nights .wd { display: block; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); border-top: 1px solid var(--outline-soft); margin-top: 6px; padding-top: 6px; }
+.nights .n { font-family: var(--font-voice); font-weight: var(--fw-semibold); }
+.sw { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); }
+.sw span { display: block; padding: var(--sp-3) var(--sp-2); border-radius: var(--r-s); font-size: var(--fs-meta); line-height: var(--lh-meta); text-align: center; background: var(--plate); color: var(--m); font-weight: var(--fw-bold); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="h5"><stop offset="0" style="stop-color:var(--mood-great);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-great);stop-opacity:0"/></radialGradient>
+<radialGradient id="h4"><stop offset="0" style="stop-color:var(--mood-good);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-good);stop-opacity:0"/></radialGradient>
+<radialGradient id="h3"><stop offset="0" style="stop-color:var(--mood-okay);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-okay);stop-opacity:0"/></radialGradient>
+</defs></svg>
+
+<h1>Components</h1>
+<p class="intro">Every component in rest, hover or pressed, selected, disabled, focus and error. Values come from tokens.css only.</p>
+
+<h2>Top bar</h2>
+<p class="cap">AppBar: rest</p>
+<div class="topbar"><div class="hello"><p class="g">Good evening, Nadia.</p><p class="d">Friday, December 11</p></div><a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a><button class="avatar" type="button" aria-label="Open profile">N</button></div>
+<p class="cap">Get help: focus</p>
+<a class="help focus" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+<p class="cap">Get help: pressed, disabled (never disabled in product: shown for completeness)</p>
+<div class="pair"><a class="help" href="#emergency" style="background:var(--surface-high);transform:scale(0.98)"><span class="ic" aria-hidden="true">support</span>Get help</a><span class="help" style="opacity:.45" aria-disabled="true"><span class="ic" aria-hidden="true">support</span>Get help</span></div>
+
+<h2>Buttons</h2>
+<p class="cap">Primary: rest, hover, pressed</p>
+<div class="grid"><button class="btn" type="button">Log mood</button><button class="btn hover" type="button">Log mood</button><button class="btn press" type="button">Log mood</button></div>
+<p class="cap">Primary: focus, disabled</p>
+<div class="grid"><button class="btn focus" type="button">Log mood</button><button class="btn" type="button" disabled>Logged</button></div>
+<p class="cap">Tonal and text: rest, disabled</p>
+<div class="pair"><button class="btn tonal" type="button">Start breathing</button><button class="btn tonal" type="button" disabled>Start breathing</button><button class="btn text" type="button">Not now</button><button class="btn text" type="button" disabled>Not now</button></div>
+
+<p class="cap">Secondary (outlined) and text: Breathing uses these, no filled primary</p>
+<div class="pair"><button class="btn outline" type="button">Pause</button><button class="btn text" type="button">End session</button></div>
+
+<h2>Chat messages</h2>
+<p class="cap">Assistant: unboxed text on the sky. User: bubble.</p>
+<div class="thread">
+<div class="cm me"><p>Work, mostly. There's a deadline and I keep going over it in my head at night.</p><p>You, 9:33 pm</p></div>
+<div class="cm"><p>Thank you for telling me. Going over things at night is something a lot of people do when they are under pressure.</p><p>Mind Atlas, 9:33 pm</p></div>
+</div>
+
+<h2>Mood tiles</h2>
+<p class="cap">Rest</p>
+<div class="moods"><button class="tile m5" type="button"><i></i>Great</button><button class="tile m4" type="button"><i></i>Good</button><button class="tile m3" type="button"><i></i>Okay</button><button class="tile m2" type="button"><i></i>Low</button><button class="tile m1" type="button"><i></i>Rough</button></div>
+<p class="cap">Selected (Good), selected (Rough)</p>
+<div class="moods"><button class="tile m5" type="button"><i></i>Great</button><button class="tile m4 sel" type="button" aria-pressed="true"><i></i>Good</button><button class="tile m3" type="button"><i></i>Okay</button><button class="tile m2" type="button"><i></i>Low</button><button class="tile m1 sel" type="button" aria-pressed="true"><i></i>Rough</button></div>
+<p class="cap">Focus (Okay), disabled</p>
+<div class="moods"><button class="tile m5 off" type="button" disabled><i></i>Great</button><button class="tile m4 off" type="button" disabled><i></i>Good</button><button class="tile m3 focus" type="button"><i></i>Okay</button><button class="tile m2 off" type="button" disabled><i></i>Low</button><button class="tile m1 off" type="button" disabled><i></i>Rough</button></div>
+<p class="cap">Error: nothing chosen on submit shows the message under the tiles</p>
+<p class="msg"><span class="ic" aria-hidden="true">error</span>Choose how you feel first.</p>
+
+<h2>Text field</h2>
+<p class="cap">Rest, focus</p>
+<div class="grid">
+<div class="field"><div class="in"><span class="ph">&nbsp;</span></div><span class="lab" style="top:16px;font-size:var(--fs-body);line-height:var(--lh-meta)">Note (optional)</span></div>
+<div class="field focused"><div class="in">Slept badly</div><span class="lab">Note (optional)</span></div></div>
+<p class="cap">Error, disabled</p>
+<div class="grid">
+<div class="field err"><div class="in">&nbsp;</div><span class="lab">Email</span><p class="msg"><span class="ic" aria-hidden="true">error</span>Enter an email like name@example.com.</p></div>
+<div class="field off"><div class="in">Slept badly</div><span class="lab">Note (optional)</span></div></div>
+
+<h2>List rows</h2>
+<p class="cap">Rest, hover, selected</p>
+<ul class="next">
+<li><a class="row" href="#chat"><span class="ic lead" aria-hidden="true">chat_bubble</span><span class="txt"><span class="t">Talk in Chat</span><span class="s">Share what's on your mind</span></span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+<li><a class="row hover" href="#breathing"><span class="ic lead" aria-hidden="true">air</span><span class="txt"><span class="t">Start breathing</span><span class="s">Box breathing, 8 slow rounds</span></span><span class="s">2 min</span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+<li><a class="row sel" href="#journal"><span class="ic lead" aria-hidden="true">edit_note</span><span class="txt"><span class="t">Write an entry</span><span class="s">What took up the most space in your head today?</span></span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li></ul>
+<p class="cap">Focus, disabled</p>
+<ul class="next">
+<li><a class="row focus" href="#chat"><span class="ic lead" aria-hidden="true">chat_bubble</span><span class="txt"><span class="t">Talk in Chat</span><span class="s">Share what's on your mind</span></span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+<li><span class="row off" aria-disabled="true"><span class="ic lead" aria-hidden="true">air</span><span class="txt"><span class="t">Start breathing</span><span class="s">Not available as a guest</span></span></span></li></ul>
+
+<h2>Bottom navigation</h2>
+<p class="cap">Rest, current tab Home</p>
+<nav class="bar" aria-label="Main sample"><ul>
+<li><a class="it cur" href="#home" aria-current="page"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></a></li>
+<li><a class="it" href="#chat"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></a></li>
+<li><a class="it" href="#journal"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></a></li>
+<li><a class="it" href="#library"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></a></li>
+<li><a class="it" href="#insights"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></a></li></ul></nav>
+<p class="cap">Focus on Chat, disabled Insights</p>
+<nav class="bar" aria-label="Focus sample"><ul>
+<li><span class="it"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></span></li>
+<li><span class="it focus"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></span></li>
+<li><span class="it"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></span></li>
+<li><span class="it"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></span></li>
+<li><span class="it off"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></span></li></ul></nav>
+
+<h2>Observing Strip</h2>
+<p class="cap">Rest: three days and an empty slot. Selected day: underline on today's date. Error: none (no data shows "Tonight").</p>
+<figure class="plate">
+<svg viewBox="0 4 150 94" aria-hidden="true" focusable="false">
+<g stroke="var(--outline-soft)" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round"><line x1="4" y1="15" x2="146" y2="15"/><line x1="4" y1="34" x2="146" y2="34"/><line x1="4" y1="53" x2="146" y2="53"/><line x1="4" y1="72" x2="146" y2="72"/><line x1="4" y1="91" x2="146" y2="91"/></g>
+<rect x="103" y="5" width="44" height="91" rx="10" fill="none" stroke="var(--outline)" stroke-dasharray="3 4"/>
+<path d="M25 34L75 15" fill="none" stroke="var(--constellation)" stroke-width="1.25" stroke-linecap="round"/>
+<g><circle cx="25" cy="34" r="17.7" fill="url(#h4)"/><path d="M25 23.4Q25 34 35.6 34Q25 34 25 44.6Q25 34 14.4 34Q25 34 25 23.4Z" fill="var(--mood-good)"/><circle cx="25" cy="34" r="5.2" fill="var(--mood-good)"/></g>
+<g><circle cx="75" cy="15" r="20.7" fill="url(#h5)"/><path d="M75 2.2Q75 15 87.8 15Q75 15 75 27.8Q75 15 62.2 15Q75 15 75 2.2Z" fill="var(--mood-great)"/><circle cx="75" cy="15" r="6.1" fill="var(--mood-great)"/></g>
+</svg>
+<ol class="nights" style="grid-template-columns:repeat(3,1fr)">
+<li><span class="w">Good</span><span class="wd">Wed <span class="n">9</span></span></li>
+<li><span class="w">Great</span><span class="wd">Thu <span class="n">10</span></span></li>
+<li><span class="w none">Tonight</span><span class="wd">Fri <span class="n" style="box-shadow:inset 0 -2px 0 var(--primary)">11</span></span></li></ol></figure>
+<p class="cap">Mood word colours on plate</p>
+<div class="sw"><span class="m5">Great</span><span class="m4">Good</span><span class="m3">Okay</span><span class="m2">Low</span><span class="m1">Rough</span></div>
+
+<h2>Type roles</h2>
+<p style="font-family:var(--font-voice);font-size:var(--fs-hero);line-height:var(--lh-hero);font-weight:var(--fw-semibold)">How are you feeling tonight?</p>
+<p style="font-family:var(--font-voice);font-size:var(--fs-title);line-height:var(--lh-title);font-weight:var(--fw-semibold);margin-top:var(--sp-2)">Last seven days</p>
+<p style="font-family:var(--font-voice);font-size:var(--fs-read);line-height:var(--lh-read);margin-top:var(--sp-2)">Slept 7 hours for the first time in a week.</p>
+<p style="margin-top:var(--sp-2)">Body 15 on 22. Tabular 10 11 12 13.</p>
+<p style="font-size:var(--fs-label);line-height:var(--lh-label);color:var(--ink-2)">Label 14 on 20, ink-2.</p>
+<p style="font-size:var(--fs-meta);line-height:var(--lh-meta);color:var(--ink-3)">Meta 12 on 16, ink-3.</p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "viewport": {
+    "innerWidth": 412,
+    "innerHeight": 915,
+    "devicePixelRatio": 2
+  },
+  "fonts": {
+    "faces": [
+      {
+        "family": "Urbanist",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Urbanist",
+        "weight": "700",
+        "status": "loaded"
+      }
+    ],
+    "computed": [
+      {
+        "el": "body",
+        "fontFamily": "Urbanist, \"Segoe UI\", system-ui, sans-serif",
+        "first": "Urbanist",
+        "loaded": true
+      },
+      {
+        "el": "div.dusk>header.topbar>div.topbar__who>h1",
+        "fontFamily": "Urbanist, \"Segoe UI\", system-ui, sans-serif",
+        "first": "Urbanist",
+        "loaded": true
+      },
+      {
+        "el": "h2#q",
+        "fontFamily": "Urbanist, \"Segoe UI\", system-ui, sans-serif",
+        "first": "Urbanist",
+        "loaded": true
+      },
+      {
+        "el": "h2#week-h",
+        "fontFamily": "Urbanist, \"Segoe UI\", system-ui, sans-serif",
+        "first": "Urbanist",
+        "loaded": true
+      },
+      {
+        "el": "h2#ways-h",
+        "fontFamily": "Urbanist, \"Segoe UI\", system-ui, sans-serif",
+        "first": "Urbanist",
+        "loaded": true
+      }
+    ]
+  },
+  "horizontalOverflow": {
+    "page": false,
+    "scrollWidth": 412,
+    "elements": []
+  },
+  "clippedText": [
+    {
+      "el": "ol.days>li.day:nth-of-type(1)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Saturday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(2)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Sunday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(3)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Monday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(4)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Tuesday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(5)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Wednesday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(6)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Thursday,"
+    },
+    {
+      "el": "ol.days>li.day:nth-of-type(7)>span.day__name:nth-of-type(1)>span.sr:nth-of-type(1)",
+      "text": "Friday, today,"
+    }
+  ],
+  "contrast": {
+    "checked": 48,
+    "failures": []
+  },
+  "tapTargets": [],
+  "unnamedControls": [],
+  "images": []
+}

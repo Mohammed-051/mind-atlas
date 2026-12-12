@@ -8,6 +8,8 @@ import '../../core/models/message.dart';
 import '../../core/providers/error_reporter.dart';
 import '../../core/providers/supabase_provider.dart';
 import '../../core/providers/auth_provider.dart';
+import '../../core/safety/crisis_phrases.dart';
+import '../../core/storage/local_settings.dart';
 
 // Re-export so chat_screen.dart can use ChatMessage
 export '../../core/models/message.dart';
@@ -53,29 +55,69 @@ class ChatState {
 // Chat Notifier — Supabase + Edge Function Integration
 // ═══════════════════════════════════════════════════════════════════════════
 
+/// Outcome of [ChatNotifier.sendMessage].
+enum SendResult { sent, crisis, ignored }
+
 class ChatNotifier extends StateNotifier<ChatState> {
   final Ref _ref;
-  ChatNotifier(this._ref) : super(const ChatState());
+  late final Future<void> _lockReady;
 
-  // ── Crisis Detection ───────────────────────────────────────────────────
-  static const _crisisKeywords = [
-    'suicide',
-    'self-harm',
-    'kill myself',
-    'end my life',
-    'want to die',
-  ];
-
-  /// Check if the text contains crisis keywords.
-  /// This MUST be called BEFORE sendMessage in the UI layer.
-  bool containsCrisisKeyword(String text) {
-    final lower = text.toLowerCase();
-    return _crisisKeywords.any((kw) => lower.contains(kw));
+  ChatNotifier(this._ref) : super(const ChatState()) {
+    _lockReady = _loadLock();
   }
 
-  /// Lock the chat permanently for this session (crisis protocol).
-  void lockChat() {
+  // ── Crisis Detection and Lock ──────────────────────────────────────────
+
+  /// Kept for existing callers; delegates to the shared phrase matcher.
+  bool containsCrisisKeyword(String text) => containsCrisisPhrase(text);
+
+  LocalSettings get _settings => _ref.read(localSettingsProvider);
+
+  /// Locks only: the lock is removed solely by [unlockChat]. A read error
+  /// fails closed (locked) and tries to make the stored state match.
+  Future<void> _loadLock() async {
+    try {
+      final v = await _settings.read(crisisLockKey);
+      if (v != null && v.isNotEmpty && mounted) {
+        state = state.copyWith(isLocked: true);
+      }
+    } catch (e, st) {
+      if (mounted) state = state.copyWith(isLocked: true);
+      ErrorReporter.captureException(e, stackTrace: st, context: 'chat.loadLock');
+      await _persistLock();
+    }
+  }
+
+  Future<void> _persistLock() async {
+    try {
+      await _settings.write(crisisLockKey, DateTime.now().toIso8601String());
+    } catch (e, st) {
+      ErrorReporter.captureException(e, stackTrace: st, context: 'chat.lockWrite');
+    }
+  }
+
+  /// Lock chat (crisis protocol): in-memory first, then the device store.
+  /// Never throws; a failed write keeps the in-memory lock.
+  Future<void> lockChat() {
     state = state.copyWith(isLocked: true);
+    return _persistLock();
+  }
+
+  /// Re-read the stored lock (tab select, app resume). Can only lock, never unlock.
+  Future<void> refreshLock() => _loadLock();
+
+  /// Remove the lock. Only the emergency screen calls this, after confirmation.
+  /// Returns false and keeps the lock if the delete fails.
+  Future<bool> unlockChat() async {
+    await _lockReady;
+    try {
+      await _settings.delete(crisisLockKey);
+      if (mounted) state = state.copyWith(isLocked: false);
+      return true;
+    } catch (e, st) {
+      ErrorReporter.captureException(e, stackTrace: st, context: 'chat.unlock');
+      return false;
+    }
   }
 
   // ── Session Management ─────────────────────────────────────────────────
@@ -172,7 +214,7 @@ class ChatNotifier extends StateNotifier<ChatState> {
       await _ensureSession();
       state = state.copyWith(isLoading: false);
     } catch (e) {
-      debugPrint('Chat init error: $e');
+      if (kDebugMode) debugPrint('Chat init error: $e');
       state = state.copyWith(
         isLoading: false,
         error: 'Unable to start chat session.',
@@ -189,17 +231,30 @@ class ChatNotifier extends StateNotifier<ChatState> {
   ///   2. Invoke Edge Function with message history
   ///   3. Parse AI response and update UI
   ///   4. Messages are persisted server-side by the Edge Function
-  Future<void> sendMessage(String content) async {
-    if (content.trim().isEmpty || state.isLoading || state.isLocked) return;
-
+  ///
+  /// The crisis check runs first, before the loading guard, the auth check and
+  /// any network call, for typed text and chips alike.
+  Future<SendResult> sendMessage(String content) async {
     final trimmed = content.trim();
+    if (trimmed.isEmpty) return SendResult.ignored;
+
+    await _lockReady;
+    if (state.isLocked) return SendResult.ignored;
+
+    if (containsCrisisPhrase(trimmed)) {
+      await lockChat();
+      return SendResult.crisis;
+    }
+
+    if (state.isLoading) return SendResult.ignored;
+
     final client = _ref.read(supabaseClientProvider);
     final session = client.auth.currentSession;
     final currentUser = client.auth.currentUser;
 
     if (session == null || currentUser == null) {
       state = state.copyWith(error: 'Please sign in to chat.');
-      return;
+      return SendResult.ignored;
     }
 
     // Ensure we have a session ID
@@ -208,7 +263,7 @@ class ChatNotifier extends StateNotifier<ChatState> {
       sessionId = await _ensureSession();
     } catch (e) {
       state = state.copyWith(error: 'Unable to create chat session.');
-      return;
+      return SendResult.ignored;
     }
 
     // 1. Optimistically add user message
@@ -242,6 +297,18 @@ class ChatNotifier extends StateNotifier<ChatState> {
           ? jsonDecode(response.data as String) as Map<String, dynamic>
           : response.data as Map<String, dynamic>;
 
+      // Server-side crisis check: lock and let the screen open /emergency.
+      // The `message` field is never shown as chat text; the optimistic user
+      // message is dropped because the server did not persist it either.
+      if (data['crisis'] == true) {
+        state = state.copyWith(
+          messages: state.messages.where((m) => m != userMsg).toList(),
+          isLoading: false,
+        );
+        await lockChat();
+        return SendResult.crisis;
+      }
+
       final aiContent =
           (data['message'] as String?) ??
           'I\'m here for you. Could you tell me more?';
@@ -274,14 +341,10 @@ class ChatNotifier extends StateNotifier<ChatState> {
         error: 'Connection error. Please check your internet.',
       );
     }
+    return SendResult.sent;
   }
 
   // ── Utilities ──────────────────────────────────────────────────────────
-
-  /// Clear the current chat and start a new session.
-  void clearChat() {
-    state = const ChatState();
-  }
 
   /// Map FunctionException to user-friendly messages.
   String _friendlyFunctionError(FunctionException e) {

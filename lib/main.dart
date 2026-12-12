@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'core/telemetry/sentry_scrub.dart';
 import 'core/theme/app_theme.dart';
 import 'core/routing/app_router.dart';
 
@@ -42,14 +43,18 @@ void main() async {
   if (_sentryDsn.isNotEmpty) {
     await SentryFlutter.init((options) {
       options.dsn = _sentryDsn;
-      options.tracesSampleRate = 0.3;
+      // shortcut: performance tracing is off for v1; transactions carry URLs
+      // with ids. Revisit with a beforeSendTransaction scrubber.
+      options.tracesSampleRate = 0;
       options.environment = const String.fromEnvironment(
         'ENV',
         defaultValue: 'production',
       );
       options.sendDefaultPii = false; // Privacy-first
-      options.attachScreenshot = true;
-      options.enableAutoPerformanceTracing = true;
+      options.attachScreenshot = false;
+      options.beforeSend = (event, hint) => scrub(event);
+      options.beforeBreadcrumb = (breadcrumb, hint) => null; // no breadcrumbs
+      options.enableAutoPerformanceTracing = false;
     }, appRunner: () => _runApp());
   } else {
     _runApp();

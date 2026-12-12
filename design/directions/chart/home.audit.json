@@ -1,0 +1,215 @@
+{
+  "viewport": {
+    "innerWidth": 412,
+    "innerHeight": 915,
+    "devicePixelRatio": 2
+  },
+  "fonts": {
+    "faces": [
+      {
+        "family": "Hanken Grotesk",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Hanken Grotesk",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Serif 4",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Material Symbols Outlined",
+        "weight": "400",
+        "status": "loaded"
+      }
+    ],
+    "computed": [
+      {
+        "el": "body",
+        "fontFamily": "\"Hanken Grotesk\", system-ui, sans-serif",
+        "first": "Hanken Grotesk",
+        "loaded": true
+      },
+      {
+        "el": "body>header.appbar>div.appbar-title>h1",
+        "fontFamily": "\"Source Serif 4\", Georgia, serif",
+        "first": "Source Serif 4",
+        "loaded": true
+      },
+      {
+        "el": "h2#week-h",
+        "fontFamily": "\"Source Serif 4\", Georgia, serif",
+        "first": "Source Serif 4",
+        "loaded": true
+      },
+      {
+        "el": "h2#checkin-h",
+        "fontFamily": "\"Source Serif 4\", Georgia, serif",
+        "first": "Source Serif 4",
+        "loaded": true
+      },
+      {
+        "el": "h2#onward-h",
+        "fontFamily": "\"Hanken Grotesk\", system-ui, sans-serif",
+        "first": "Hanken Grotesk",
+        "loaded": true
+      }
+    ]
+  },
+  "horizontalOverflow": {
+    "page": false,
+    "scrollWidth": 412,
+    "elements": []
+  },
+  "clippedText": [
+    {
+      "el": "body>header.appbar>a.btn-help>span.icon",
+      "text": "support"
+    },
+    {
+      "el": "body>header.appbar>button.avatar>span.icon",
+      "text": "person"
+    },
+    {
+      "el": "h2#onward-h",
+      "text": "Other things you can do"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(1)>a.row>span.icon:nth-of-type(1)",
+      "text": "chat_bubble"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(1)>a.row>span.icon:nth-of-type(3)",
+      "text": "chevron_right"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(2)>a.row>span.icon:nth-of-type(1)",
+      "text": "air"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(2)>a.row>span.icon:nth-of-type(3)",
+      "text": "chevron_right"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(3)>a.row>span.icon:nth-of-type(1)",
+      "text": "edit_note"
+    },
+    {
+      "el": "ul.onward>li:nth-of-type(3)>a.row>span.icon:nth-of-type(3)",
+      "text": "chevron_right"
+    },
+    {
+      "el": "nav.nav>a.nav-item:nth-of-type(1)>span.pill>span.icon",
+      "text": "home"
+    },
+    {
+      "el": "nav.nav>a.nav-item:nth-of-type(2)>span.pill>span.icon",
+      "text": "chat_bubble"
+    },
+    {
+      "el": "nav.nav>a.nav-item:nth-of-type(3)>span.pill>span.icon",
+      "text": "edit_note"
+    },
+    {
+      "el": "nav.nav>a.nav-item:nth-of-type(4)>span.pill>span.icon",
+      "text": "menu_book"
+    },
+    {
+      "el": "nav.nav>a.nav-item:nth-of-type(5)>span.pill>span.icon",
+      "text": "insights"
+    }
+  ],
+  "contrast": {
+    "checked": 59,
+    "failures": []
+  },
+  "tapTargets": [
+    {
+      "el": "form#checkin>div.field:nth-of-type(2)>label",
+      "w": 103.8,
+      "h": 24,
+      "name": "Note (optional)"
+    }
+  ],
+  "unnamedControls": [],
+  "images": []
+}

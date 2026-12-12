@@ -1,16 +1,25 @@
 // ==========================================================================
-// MindMentor AI Proxy — Supabase Deno Edge Function
+// Mind Atlas AI Proxy — Supabase Deno Edge Function
 // Securely proxies chat requests to OpenRouter (Claude 3 Haiku)
+//
+// Deployment:
+//   supabase functions deploy ai_proxy --no-verify-jwt
+//   (JWT is verified manually in code for better error messages)
+//
+// Required secrets:
+//   supabase secrets set OPENROUTER_API_KEY=sk-or-...
 // ==========================================================================
 
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
+import { CRISIS_MESSAGE } from "../_shared/crisis.ts";
+import { anyUserMessageIsCrisis, validateChatBody } from "../_shared/validate.ts";
 
 const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY")!;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 
-const SYSTEM_PROMPT = `You are MindMentor, a warm, compassionate AI companion dedicated to supporting mental well-being. Your role is to:
+const SYSTEM_PROMPT = `You are Mind Atlas, a warm, compassionate AI companion dedicated to supporting mental well-being. Your role is to:
 
 1. VALIDATE emotions — acknowledge and normalize what the user is feeling.
 2. LISTEN actively — reflect back what you hear, ask gentle clarifying questions.
@@ -28,6 +37,14 @@ If a user expresses thoughts of self-harm or suicide, respond with:
 
 Keep your tone warm, gentle, and non-judgmental. Use simple language. End responses with a supportive affirmation or gentle question to keep the conversation flowing.`;
 
+function badRequest(): Response {
+  return new Response(JSON.stringify({ error: "Invalid request" }), {
+    status: 400,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
+// shortcut: CORS wildcard origin kept (bearer-token API, mobile app); pin or remove before shipping a web build.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -73,12 +90,28 @@ serve(async (req: Request) => {
     // ------------------------------------------------------------------
     // 2. Parse the request body
     // ------------------------------------------------------------------
-    const { messages, sessionId } = await req.json();
+    // shortcut: no per-user rate limit (release 1); add one (e.g. N calls per minute per user -> 429) before wide launch.
+    let rawBody: unknown;
+    try {
+      rawBody = await req.json();
+    } catch (_) {
+      return badRequest();
+    }
+    const parsed = validateChatBody(rawBody);
+    if (!parsed.ok) return badRequest();
+    const { messages, sessionId, lastUser } = parsed;
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    // ------------------------------------------------------------------
+    // 2b. Crisis check on EVERY user message. On a match the model is
+    //     never called and nothing is persisted.
+    // ------------------------------------------------------------------
+    if (anyUserMessageIsCrisis(messages)) {
       return new Response(
-        JSON.stringify({ error: "Messages array is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({ crisis: true, message: CRISIS_MESSAGE }),
+        {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -87,10 +120,7 @@ serve(async (req: Request) => {
     // ------------------------------------------------------------------
     const openRouterMessages = [
       { role: "system", content: SYSTEM_PROMPT },
-      ...messages.map((m: { role: string; content: string }) => ({
-        role: m.role,
-        content: m.content,
-      })),
+      ...messages,
     ];
 
     // ------------------------------------------------------------------
@@ -104,7 +134,7 @@ serve(async (req: Request) => {
           Authorization: `Bearer ${OPENROUTER_API_KEY}`,
           "Content-Type": "application/json",
           "HTTP-Referer": "https://mindmentor.app",
-          "X-Title": "MindMentor",
+          "X-Title": "Mind Atlas",
         },
         body: JSON.stringify({
           model: "anthropic/claude-3-haiku",
@@ -117,8 +147,7 @@ serve(async (req: Request) => {
     );
 
     if (!openRouterResponse.ok) {
-      const errorText = await openRouterResponse.text();
-      console.error("OpenRouter error:", errorText);
+      console.error("OpenRouter error: status", openRouterResponse.status);
       return new Response(
         JSON.stringify({ error: "AI service temporarily unavailable" }),
         { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -133,14 +162,12 @@ serve(async (req: Request) => {
     // 5. Persist messages to the database
     // ------------------------------------------------------------------
     if (sessionId) {
-      const userMessage = messages[messages.length - 1];
-
-      await supabase.from("messages").insert([
+      const { error: insertError } = await supabase.from("messages").insert([
         {
           session_id: sessionId,
           user_id: user.id,
           role: "user",
-          content: userMessage.content,
+          content: lastUser.content,
         },
         {
           session_id: sessionId,
@@ -149,6 +176,10 @@ serve(async (req: Request) => {
           content: assistantMessage,
         },
       ]);
+      if (insertError) {
+        // Log the code only, never message text or error details.
+        console.error("Persist failed: code", insertError.code ?? "unknown");
+      }
     }
 
     // ------------------------------------------------------------------
@@ -165,7 +196,8 @@ serve(async (req: Request) => {
       }
     );
   } catch (err) {
-    console.error("Edge function error:", err);
+    // Error type only: messages can quote user text.
+    console.error("Edge function error: type", (err as Error)?.name ?? "unknown");
     return new Response(
       JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }

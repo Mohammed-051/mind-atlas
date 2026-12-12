@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=air,chat_bubble,chevron_right,edit_note,home,insights,menu_book,person,support&display=block">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--sky-horizon); }
+body {
+  margin: 0;
+  padding: var(--inset-top) 0 calc(var(--nav-height) + var(--inset-bottom) + var(--space-4));
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--text-1);
+  font: 400 var(--fs-body)/var(--lh-body) var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--stroke) transparent;
+}
+::selection { background: var(--selection); color: var(--text-on-selection); }
+input { caret-color: var(--primary); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* icons */
+.icon {
+  display: inline-block; width: 24px; height: 24px; overflow: hidden;
+  font-family: "Material Symbols Outlined"; font-weight: 400; font-style: normal;
+  font-size: 24px; line-height: 24px; letter-spacing: normal; text-transform: none;
+  white-space: nowrap; direction: ltr; flex: none;
+  font-feature-settings: "liga"; font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.icon.fill { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+
+/* top app bar */
+.appbar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); min-height: 64px; }
+.appbar-title { flex: 1; min-width: 0; }
+.appbar h1 { font: 600 var(--fs-title)/var(--lh-title) var(--font-head); font-optical-sizing: auto; }
+.appbar .date { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--text-2); }
+.btn-help {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  height: var(--target); padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--stroke); border-radius: var(--radius-pill);
+  font: 600 var(--fs-small)/var(--lh-small) var(--font-ui); color: var(--text-1); background: transparent;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.btn-help .icon { width: 20px; height: 20px; font-size: 20px; line-height: 20px; }
+.avatar {
+  display: grid; place-items: center; width: var(--target); height: var(--target); padding: 0;
+  border: 1px solid var(--stroke); border-radius: 50%; background: var(--raised); color: var(--text-1); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.btn-help, .avatar, .row, .tile, .btn-primary, .nav-item { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) {
+  .btn-help:hover, .avatar:hover { background: var(--raised); }
+}
+.btn-help:active, .avatar:active { background: var(--raised-strong); transform: scale(0.97); }
+.btn-help[aria-disabled="true"], .avatar:disabled { color: var(--text-3); border-color: var(--hairline); cursor: not-allowed; }
+
+/* week chart plate */
+.plate {
+  margin: var(--space-1) var(--space-4) 0; padding: var(--space-3);
+  background: var(--plate); border: 1px solid var(--hairline); border-radius: var(--radius-plate);
+  box-shadow: var(--elev-flat);
+}
+.plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-1); }
+.plate h2 { font: 600 var(--fs-h2)/var(--lh-h2) var(--font-head); }
+.streak { font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.chart { display: block; width: 100%; height: auto; margin-top: var(--space-2); overflow: visible; }
+.legend { margin-top: var(--space-1); padding: 0 var(--space-1); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-2); text-wrap: balance; }
+.chart .grid { stroke: var(--chart-grid); stroke-width: 1; fill: none; }
+.chart .axis { stroke: var(--text-3); stroke-width: 1; fill: none; }
+.chart .meridian { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+.chart .figure { stroke: var(--chart-line); stroke-width: 1; fill: none; stroke-linejoin: round; }
+.chart text { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+.chart .row-label { font-size: var(--fs-chart); font-weight: 500; fill: var(--text-3); text-anchor: end; }
+.chart .day { font-size: var(--fs-label); font-weight: 500; fill: var(--text-3); text-anchor: middle; }
+.chart .word { font-size: var(--fs-label); font-weight: 600; fill: var(--text-1); text-anchor: middle; }
+.chart .today-label { font-size: var(--fs-chart); font-weight: 500; fill: var(--text-2); text-anchor: middle; }
+.chart .day.now { fill: var(--text-1); font-weight: 600; }
+.chart .word.pending { fill: var(--text-2); font-weight: 500; }
+.m5 { color: var(--mood-5); } .m4 { color: var(--mood-4); } .m3 { color: var(--mood-3); } .m2 { color: var(--mood-2); } .m1 { color: var(--mood-1); }
+.preview { opacity: 0; transform: translate(314px, 72px); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.preview.on { opacity: 1; }
+.preview-star { transform-box: fill-box; transform-origin: center; transform: scale(0.3); transition: transform var(--dur-draw) var(--ease-out); }
+.preview.on .preview-star { transform: scale(1); }
+.preview-ring { fill: none; stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 2 2; }
+.preview-line { fill: none; stroke: var(--chart-line); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-draw) var(--ease-out); }
+.preview-line.on { stroke-dashoffset: 0; }
+
+/* check-in */
+.checkin { margin: var(--space-4) var(--space-4) 0; }
+.checkin h2 { font: 600 var(--fs-h2)/var(--lh-h2) var(--font-head); margin-bottom: var(--space-3); }
+.moods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: 68px; padding: var(--space-2) 2px; cursor: pointer;
+  border: 1px solid var(--stroke); border-radius: var(--radius-tile);
+  font: 600 var(--fs-small)/var(--lh-small) var(--font-ui); color: var(--text-1);
+  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.tile svg { width: 28px; height: 28px; display: block; }
+@media (hover: hover) { .tile:hover { background: var(--raised); } }
+.tile:active { background: var(--raised-strong); transform: scale(0.97); }
+.tile:has(input:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--raised); }
+.tile:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tile:has(input:disabled) { border-color: var(--hairline); color: var(--text-3); cursor: not-allowed; }
+.field { position: relative; margin-top: var(--space-3); }
+.field input {
+  display: block; width: 100%; height: 52px; padding: 20px var(--space-4) 4px;
+  background: var(--raised); color: var(--text-1); font: 400 var(--fs-body)/var(--lh-body) var(--font-ui);
+  border: 0; border-bottom: 2px solid var(--stroke); border-radius: var(--radius-field) var(--radius-field) 0 0;
+  transition: border-color var(--dur-fast) var(--ease-std);
+}
+.field label {
+  position: absolute; left: var(--space-4); top: var(--space-3); transform-origin: left top; pointer-events: none;
+  color: var(--text-2); font: 400 var(--fs-body)/var(--lh-body) var(--font-ui);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.field input:focus + label, .field input:not(:placeholder-shown) + label { transform: translateY(-8px) scale(0.75); }
+.field input:focus { outline: none; border-bottom-color: var(--primary); }
+.field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) { .field input:hover:not(:focus):not(:disabled) { border-bottom-color: var(--text-2); } }
+.field input:disabled { color: var(--text-3); border-bottom-color: var(--hairline); cursor: not-allowed; }
+.btn-primary {
+  display: block; width: 100%; height: 52px; margin-top: var(--space-3); padding: 0 var(--space-6);
+  border: 0; border-radius: var(--radius-pill); cursor: pointer;
+  background: var(--primary); color: var(--on-primary); font: 600 var(--fs-body)/var(--lh-body) var(--font-ui);
+  transition: background var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+@media (hover: hover) { .btn-primary:hover:not(:disabled) { background: var(--primary-hover); } }
+.btn-primary:active:not(:disabled) { background: var(--primary-pressed); transform: scale(0.985); }
+.btn-primary:disabled { background: var(--raised-strong); color: var(--text-2); cursor: not-allowed; }
+
+/* onward list */
+.onward-wrap { margin: var(--space-4) var(--space-4) 0; }
+.onward { list-style: none; }
+.row {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; align-items: center; gap: var(--space-4);
+  min-height: 56px; padding: var(--space-2) var(--space-1); border-top: 1px solid var(--hairline); border-radius: 0;
+  transition: background var(--dur-fast) var(--ease-std);
+}
+.row .icon { color: var(--text-2); }
+.row .chev { color: var(--text-3); }
+.row-title { display: block; font-weight: 500; font-size: var(--fs-body); line-height: var(--lh-body); }
+.row-sub { display: block; color: var(--text-2); font-size: var(--fs-small); line-height: var(--lh-small); }
+@media (hover: hover) { .row:hover { background: var(--raised); } }
+.row:active { background: var(--raised-strong); }
+.row[aria-disabled="true"] { color: var(--text-3); cursor: not-allowed; }
+
+/* bottom navigation */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  height: calc(var(--nav-height) + var(--inset-bottom)); padding-bottom: var(--inset-bottom);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--nav); border-top: 1px solid var(--hairline);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-top: var(--space-3);
+  color: var(--text-2); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 500;
+}
+.nav-item .pill { display: grid; place-items: center; width: 64px; height: 32px; border-radius: 16px; transition: background var(--dur-base) var(--ease-std); }
+@media (hover: hover) { .nav-item:hover .pill { background: var(--raised); } }
+.nav-item:active .pill { background: var(--raised-strong); }
+.nav-item[aria-current="page"] { color: var(--text-1); font-weight: 600; }
+.nav-item[aria-current="page"] .pill { background: var(--raised-strong); }
+.nav-item:focus-visible { outline-offset: -2px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="m5" viewBox="0 0 24 24"><path d="M12 0 13.7 10.3 24 12 13.7 13.7 12 24 10.3 13.7 0 12 10.3 10.3Z" fill="currentColor"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/></symbol>
+  <symbol id="m4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2" fill="currentColor"/></symbol>
+  <symbol id="m3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/></symbol>
+  <symbol id="m2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3" fill="currentColor"/></symbol>
+  <symbol id="m1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="appbar-title">
+    <h1>Good evening, Nadia.</h1>
+    <p class="date">Friday, December 11</p>
+  </div>
+  <a class="btn-help" href="#get-help"><span class="icon" aria-hidden="true">support</span>Get help</a>
+  <button class="avatar" type="button" aria-label="Open profile"><span class="icon" aria-hidden="true">person</span></button>
+</header>
+
+<main>
+  <section class="plate" aria-labelledby="week-h">
+    <div class="plate-head">
+      <h2 id="week-h">Last 7 days</h2>
+      <p class="streak">8 days in a row</p>
+    </div>
+    <svg class="chart" viewBox="0 0 340 170" role="img" aria-labelledby="chart-t chart-d">
+      <title id="chart-t">Mood check-ins, last 7 days</title>
+      <desc id="chart-d">Saturday, December 5: Good. Sunday, December 6: Great. Monday, December 7: Good. Tuesday, December 8: Okay. Wednesday, December 9: Good. Thursday, December 10: Great. Friday, December 11: not checked in yet. 8 days in a row.</desc>
+
+      <path class="grid" d="M38 28H336M38 50H336M38 72H336M38 94H336M38 116H336"/>
+      <path class="grid" d="M56 14V132M99 14V132M142 14V132M185 14V132M228 14V132M271 14V132"/>
+      <path class="axis" d="M38 14V132H336"/>
+      <path class="axis" d="M34 28H38M34 50H38M34 72H38M34 94H38M34 116H38M56 132V136M99 132V136M142 132V136M185 132V136M228 132V136M271 132V136M314 132V136M77.5 132V134M120.5 132V134M163.5 132V134M206.5 132V134M249.5 132V134M292.5 132V134"/>
+      <path class="meridian" d="M314 18V132"/>
+
+      <text class="row-label" x="30" y="32">Great</text>
+      <text class="row-label" x="30" y="54">Good</text>
+      <text class="row-label" x="30" y="76">Okay</text>
+      <text class="row-label" x="30" y="98">Low</text>
+      <text class="row-label" x="30" y="120">Rough</text>
+      <text class="today-label" x="314" y="11">Today</text>
+
+      <path class="figure" d="M38 50L56 50L99 28L142 50L185 72L228 50L271 28"/>
+
+      <use class="m4" href="#m4" x="43" y="37" width="26" height="26"/>
+      <use class="m5" href="#m5" x="86" y="15" width="26" height="26"/>
+      <use class="m4" href="#m4" x="129" y="37" width="26" height="26"/>
+      <use class="m3" href="#m3" x="172" y="59" width="26" height="26"/>
+      <use class="m4" href="#m4" x="215" y="37" width="26" height="26"/>
+      <use class="m5" href="#m5" x="258" y="15" width="26" height="26"/>
+
+      <g class="preview-wrap" aria-hidden="true">
+        <path id="pv-line" class="preview-line" pathLength="1" d="M271 28L314 72"/>
+        <g id="pv" class="preview">
+          <g class="preview-star"><use id="pv-mark" class="m3" href="#m3" x="-13" y="-13" width="26" height="26"/></g>
+          <circle class="preview-ring" r="16"/>
+        </g>
+      </g>
+
+      <text class="day" x="56" y="149">Sat 5</text><text class="word" x="56" y="165">Good</text>
+      <text class="day" x="99" y="149">Sun 6</text><text class="word" x="99" y="165">Great</text>
+      <text class="day" x="142" y="149">Mon 7</text><text class="word" x="142" y="165">Good</text>
+      <text class="day" x="185" y="149">Tue 8</text><text class="word" x="185" y="165">Okay</text>
+      <text class="day" x="228" y="149">Wed 9</text><text class="word" x="228" y="165">Good</text>
+      <text class="day" x="271" y="149">Thu 10</text><text class="word" x="271" y="165">Great</text>
+      <text class="day now" x="314" y="149">Fri 11</text><text class="word pending" x="314" y="165">Not yet</text>
+    </svg>
+    <p class="legend">Each star is a check-in. Brighter means a better day.</p>
+  </section>
+
+  <form class="checkin" id="checkin" aria-labelledby="checkin-h" novalidate>
+    <h2 id="checkin-h">How are you feeling today?</h2>
+    <div class="moods" role="radiogroup" aria-labelledby="checkin-h">
+      <label class="tile"><input type="radio" name="mood" value="5"><svg class="m5" aria-hidden="true"><use href="#m5"/></svg>Great</label>
+      <label class="tile"><input type="radio" name="mood" value="4"><svg class="m4" aria-hidden="true"><use href="#m4"/></svg>Good</label>
+      <label class="tile"><input type="radio" name="mood" value="3"><svg class="m3" aria-hidden="true"><use href="#m3"/></svg>Okay</label>
+      <label class="tile"><input type="radio" name="mood" value="2"><svg class="m2" aria-hidden="true"><use href="#m2"/></svg>Low</label>
+      <label class="tile"><input type="radio" name="mood" value="1"><svg class="m1" aria-hidden="true"><use href="#m1"/></svg>Rough</label>
+    </div>
+    <div class="field">
+      <input id="note" name="note" type="text" placeholder=" " autocomplete="off" maxlength="280">
+      <label for="note">Note (optional)</label>
+    </div>
+    <button class="btn-primary" id="log" type="submit" disabled>Log mood</button>
+  </form>
+
+  <section class="onward-wrap" aria-labelledby="onward-h">
+    <h2 class="sr-only" id="onward-h">Other things you can do</h2>
+    <ul class="onward">
+      <li><a class="row" href="#chat"><span class="icon" aria-hidden="true">chat_bubble</span><span><span class="row-title">Talk in Chat</span><span class="row-sub">Talk it through with Mind Atlas</span></span><span class="icon chev" aria-hidden="true">chevron_right</span></a></li>
+      <li><a class="row" href="#breathing"><span class="icon" aria-hidden="true">air</span><span><span class="row-title">Start breathing</span><span class="row-sub">Box breathing, 2 minutes</span></span><span class="icon chev" aria-hidden="true">chevron_right</span></a></li>
+      <li><a class="row" href="#journal"><span class="icon" aria-hidden="true">edit_note</span><span><span class="row-title">Write an entry</span><span class="row-sub">Tonight's prompt is ready</span></span><span class="icon chev" aria-hidden="true">chevron_right</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav-item" href="#home" aria-current="page"><span class="pill"><span class="icon fill" aria-hidden="true">home</span></span>Home</a>
+  <a class="nav-item" href="#chat"><span class="pill"><span class="icon" aria-hidden="true">chat_bubble</span></span>Chat</a>
+  <a class="nav-item" href="#journal"><span class="pill"><span class="icon" aria-hidden="true">edit_note</span></span>Journal</a>
+  <a class="nav-item" href="#library"><span class="pill"><span class="icon" aria-hidden="true">menu_book</span></span>Library</a>
+  <a class="nav-item" href="#insights"><span class="pill"><span class="icon" aria-hidden="true">insights</span></span>Insights</a>
+</nav>
+
+<script>
+(function () {
+  var rows = { 5: 28, 4: 50, 3: 72, 2: 94, 1: 116 };
+  var pv = document.getElementById('pv'), mark = document.getElementById('pv-mark'), line = document.getElementById('pv-line');
+  var btn = document.getElementById('log');
+  document.getElementById('checkin').addEventListener('change', function (e) {
+    if (e.target.name !== 'mood') return;
+    var v = e.target.value, y = rows[v];
+    mark.setAttribute('href', '#m' + v);
+    mark.setAttribute('class', 'm' + v);
+    pv.style.transform = 'translate(314px,' + y + 'px)';
+    line.setAttribute('d', 'M271 28L314 ' + y);
+    pv.classList.add('on'); line.classList.add('on');
+    btn.disabled = false;
+  });
+  document.getElementById('checkin').addEventListener('submit', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -1,3 +1,15 @@
+# MindMentor Release Notes v1.0.1
+
+## What changed
+
+- The app now connects properly on Android release builds.
+- The emergency buttons (call 988, text 988, text 741741, call 911) now open your phone or messaging app.
+- Texting 741741 now sends the right message to the right number.
+- Safer crisis handling: if you write something that suggests you may be in danger, chat locks and shows help right away. It stays locked, even after you close the app, until you tell us you are safe for now.
+- Crash reports no longer include screenshots.
+
+---
+
 # 🧠 MindMentor — Release Notes v1.0.0
 
 > A premium AI-powered mental well-being companion.

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=auto_stories,chat_bubble,edit_note,home,insights,send,support&amp;display=block">
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; scrollbar-color: var(--outline-soft) transparent; }
+body {
+  min-height: 100vh;
+  padding-top: var(--inset-top);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+  background-color: var(--sky-base);
+  background-image: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-base) 100%);
+  background-repeat: no-repeat;
+}
+::selection { background: var(--selection); color: var(--on-selection); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ic {
+  font-family: "Material Symbols Rounded"; font-weight: var(--fw-regular); font-style: normal;
+  font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  display: inline-block; font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; -webkit-font-smoothing: antialiased;
+}
+
+/* top app bar */
+/* horizon glow: one fixed layer at the viewport bottom, behind the nav */
+.horizon { position: fixed; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; z-index: 1; background: radial-gradient(ellipse 130% 100% at 50% 100%, var(--horizon), transparent 72%); }
+.topbar { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 64px; padding: 0 var(--sp-4); }
+.hello { flex: 1; min-width: 0; min-height: var(--target); margin-top: 8px; display: flex; flex-direction: column; justify-content: center; }
+h1 { font-family: var(--font-voice); font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--fw-semibold); text-wrap: balance; }
+.help {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--target); margin-top: 8px; padding: 0 var(--sp-4) 0 var(--sp-3);
+  border: 1px solid var(--outline); border-radius: var(--r-pill); background: var(--surface);
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.help .ic { font-size: 22px; color: var(--ink); }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  width: 100%; min-height: 48px; padding: var(--sp-3) var(--sp-6);
+  border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary);
+  font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold);
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+
+/* bottom navigation (same as Home) */
+.bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: var(--inset-bottom); background: var(--nav); border-top: 1px solid var(--outline-soft); }
+.bottomnav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.bottomnav li { flex: 1; min-width: 0; }
+.bottomnav a { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 80px; padding: var(--sp-3) 0 var(--sp-4); }
+.bottomnav .pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; transition: background var(--dur-base) var(--ease-out); }
+.bottomnav .lbl { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-medium); color: var(--ink-2); }
+.bottomnav [aria-current="page"] .pill { background: var(--surface-hover); }
+.bottomnav [aria-current="page"] .ic { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.bottomnav [aria-current="page"] .lbl { color: var(--ink); font-weight: var(--fw-bold); }
+@media (hover: hover) {
+  .help:hover { background: var(--surface-hover); }
+  .btn:hover { background: var(--primary-hover); }
+  .bottomnav a:hover .pill { background: var(--surface-high); }
+  .bottomnav [aria-current="page"]:hover .pill { background: var(--surface-hover); }
+}
+.help:active { transform: scale(0.98); background: var(--surface-high); }
+.btn:active { background: var(--primary-press); transform: scale(0.985); }
+.m5 { --m: var(--mood-great); } .m4 { --m: var(--mood-good); } .m3 { --m: var(--mood-okay); } .m2 { --m: var(--mood-low); } .m1 { --m: var(--mood-rough); }
+svg .m5, svg .m4, svg .m3, svg .m2, svg .m1 { fill: var(--m); }
+
+/* journal */
+main { padding: var(--sp-2) var(--sp-4) calc(80px + var(--inset-bottom) + var(--sp-4)); }
+.prompt { margin-top: var(--sp-6); }
+.prompt h2 { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); text-wrap: balance; margin-bottom: var(--sp-3); }
+.log { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--outline-soft); }
+.entry { display: grid; grid-template-columns: 84px 1fr; column-gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--outline-soft); }
+.when { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-3); }
+.when .d { display: block; color: var(--ink-2); font-weight: var(--fw-semibold); }
+.what { min-width: 0; }
+.mood { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); }
+.mood svg { flex: none; display: block; width: 28px; height: 28px; margin: -4px -2px -4px -4px; overflow: visible; }
+.text { margin-top: var(--sp-1); font-family: var(--font-voice); font-size: var(--fs-read); line-height: var(--lh-read); text-wrap: pretty; }
+@media (max-width: 380px) {
+  .topbar, main { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .help { padding-right: var(--sp-3); }
+  .entry { grid-template-columns: 76px 1fr; column-gap: var(--sp-3); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="horizon" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="halo5"><stop offset="0" style="stop-color:var(--mood-great);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-great);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo4"><stop offset="0" style="stop-color:var(--mood-good);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-good);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo3"><stop offset="0" style="stop-color:var(--mood-okay);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-okay);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo1"><stop offset="0" style="stop-color:var(--mood-rough);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-rough);stop-opacity:0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="hello"><h1>Journal</h1></div>
+  <a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+</header>
+
+<main>
+  <section class="prompt" aria-labelledby="h-prompt">
+    <h2 id="h-prompt">What took up the most space in your head today?</h2>
+    <button class="btn" type="button">Write an entry</button>
+  </section>
+
+  <ol class="log" aria-label="Entries, newest first">
+    <li class="entry">
+      <p class="when"><time datetime="2026-12-10T21:34"><span class="d">Thu, Dec 10</span>9:34 pm</time></p>
+      <div class="what">
+        <p class="mood m4"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="21.8" fill="url(#halo4)"/><path d="M20 5.2Q20 20 34.8 20Q20 20 20 34.8Q20 20 5.2 20Q20 20 20 5.2Z" class="m4"/><circle cx="20" cy="20" r="7.3" class="m4"/></svg>Good</p>
+        <p class="text">Finished the thing I'd been avoiding. It took forty minutes once I started. I spent two weeks dreading forty minutes.</p>
+      </div>
+    </li>
+    <li class="entry">
+      <p class="when"><time datetime="2026-12-06T22:12"><span class="d">Sun, Dec 6</span>10:12 pm</time></p>
+      <div class="what">
+        <p class="mood m5"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="25.6" fill="url(#halo5)"/><path d="M20 2.1Q20 20 37.9 20Q20 20 20 37.9Q20 20 2.1 20Q20 20 20 2.1Z" class="m5"/><circle cx="20" cy="20" r="8.5" class="m5"/></svg>Great</p>
+        <p class="text">Long phone call with a friend. We talked about nothing important and I laughed properly for the first time in a while.</p>
+      </div>
+    </li>
+    <li class="entry">
+      <p class="when"><time datetime="2026-11-30T08:15"><span class="d">Mon, Nov 30</span>8:15 am</time></p>
+      <div class="what">
+        <p class="mood m3"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.1" fill="url(#halo3)"/><path d="M20 8.2Q20 20 31.8 20Q20 20 20 31.8Q20 20 8.2 20Q20 20 20 8.2Z" class="m3"/><circle cx="20" cy="20" r="6" class="m3"/></svg>Okay</p>
+        <p class="text">Slept 7 hours for the first time in a week. Nothing is fixed, but my head is quieter.</p>
+      </div>
+    </li>
+    <li class="entry">
+      <p class="when"><time datetime="2026-11-27T23:48"><span class="d">Fri, Nov 27</span>11:48 pm</time></p>
+      <div class="what">
+        <p class="mood m1"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13.3" fill="url(#halo1)"/><path d="M20 10.6Q20 20 29.4 20Q20 20 20 29.4Q20 20 10.6 20Q20 20 20 10.6Z" class="m1"/><circle cx="20" cy="20" r="3.9" class="m1"/></svg>Rough</p>
+        <p class="text">Argument at work. I keep replaying what I should have said.</p>
+      </div>
+    </li>
+  </ol>
+</main>
+
+<nav class="bottomnav" aria-label="Main">
+  <ul>
+    <li><a href="#home"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></a></li>
+    <li><a href="#chat"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></a></li>
+    <li><a href="#journal" aria-current="page"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></a></li>
+    <li><a href="#library"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></a></li>
+    <li><a href="#insights"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></a></li>
+  </ul>
+</nav>
+</body>
+</html>

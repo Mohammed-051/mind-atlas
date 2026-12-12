@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=auto_stories,chat_bubble,chevron_left,chevron_right,edit_note,home,insights,support&amp;display=block">
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; scrollbar-color: var(--outline-soft) transparent; }
+body {
+  min-height: 100vh; padding-top: var(--inset-top);
+  font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink); background-color: var(--sky-base);
+  background-image: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-base) 100%);
+  background-repeat: no-repeat;
+}
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; z-index: -1; background: radial-gradient(ellipse 100% 100% at 50% 100%, var(--horizon), transparent); }
+::selection { background: var(--selection); color: var(--on-selection); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ic {
+  font-family: "Material Symbols Rounded"; font-weight: var(--fw-regular); font-style: normal;
+  font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap;
+  direction: ltr; display: inline-block; font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; -webkit-font-smoothing: antialiased;
+}
+
+.topbar { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 64px; padding: var(--sp-2) var(--sp-4); }
+.hello { flex: 1; min-width: 0; }
+h1 { font-family: var(--font-voice); font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--fw-semibold); }
+.date { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.help {
+  flex: none; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 0 var(--sp-4) 0 var(--sp-3);
+  border: 1px solid var(--edge); border-radius: var(--r-pill); background: transparent;
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.help .ic { font-size: 22px; color: var(--ink-2); }
+
+main { padding: 0 var(--sp-4) calc(80px + var(--inset-bottom) + var(--sp-4)); }
+section + section { margin-top: var(--sp-6); }
+.rowhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+h2 { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); text-wrap: balance; }
+.run { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap; }
+
+/* 30-day Observing Strip. 300 x 160 plot units; five altitude rows at y 16, 48, 80, 112, 144. */
+.m5 { --m: var(--mood-great); } .m4 { --m: var(--mood-good); } .m3 { --m: var(--mood-okay); } .m2 { --m: var(--mood-low); } .m1 { --m: var(--mood-rough); }
+svg .m5, svg .m4, svg .m3, svg .m2, svg .m1 { fill: var(--m); }
+.plate { --lab: 44px; margin: 0; padding: var(--sp-3) 12px var(--sp-3); border: 1px solid var(--outline-soft); border-radius: var(--r-l); background: var(--plate); }
+.chart { display: grid; grid-template-columns: var(--lab) 1fr; }
+.alt { position: relative; }
+.alt span { position: absolute; left: 0; transform: translateY(-50%); font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-semibold); color: var(--ink-2); }
+.plot { position: relative; aspect-ratio: 300 / 160; touch-action: pan-y; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.grid line { stroke: var(--outline-soft); stroke-width: 1.2; stroke-dasharray: 1 6; stroke-linecap: round; }
+.line { fill: none; stroke: var(--constellation); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.slot { fill: none; stroke: var(--outline); stroke-width: 1; stroke-dasharray: 3 3; }
+.leader { stroke: var(--outline); stroke-width: 1; stroke-dasharray: 2 3; }
+.ring { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+.ticks { grid-column: 2; position: relative; height: 52px; margin-top: var(--sp-1); border-top: 1px solid var(--outline-soft); }
+.ticks span { position: absolute; top: 0; transform: translateX(-50%); padding-top: 10px; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); white-space: nowrap; }
+.ticks span::before, .ticks i::before { content: ""; position: absolute; top: 0; left: var(--tk, 50%); width: 1px; height: 6px; background: var(--outline); }
+.ticks .pre { transform: translateX(-100%); --tk: 100%; }
+.ticks i { position: absolute; top: 0; width: 1px; height: 28px; background: var(--outline); }
+.ticks i::before { display: none; }
+.ticks .now { top: 28px; right: 0; left: auto; transform: none; padding-top: 0; color: var(--ink-3); }
+.ticks .now::before { display: none; }
+.pop { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-2); padding: var(--sp-2) 0 0 var(--sp-1); border-top: 1px solid var(--outline-soft); }
+.pop .txt { flex: 1; min-width: 0; padding: var(--sp-1) 0; }
+.pop .d { display: block; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-bold); }
+.pop .n { display: block; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.step { flex: none; width: var(--target); height: var(--target); display: grid; place-items: center; border: 1px solid var(--edge); border-radius: 50%; background: transparent; transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std); }
+.legend { margin-top: var(--sp-3); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); text-wrap: pretty; }
+
+/* counts by mood */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li + li { border-top: 1px solid var(--outline-soft); }
+.item { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: 6px var(--sp-2); }
+.item svg { flex: none; width: 36px; height: 36px; overflow: visible; }
+.item .w { flex: 1; font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.item .c { min-width: 28px; text-align: right; font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); }
+
+/* averages */
+.avg { margin: 0; }
+.avg > div { display: grid; grid-template-columns: 1fr auto 56px; align-items: baseline; column-gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); }
+.avg > div + div { border-top: 1px solid var(--outline-soft); }
+.avg dt { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.avg dd.d { grid-column: 1; margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.avg dd.f { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; min-width: 72px; text-align: right; font-family: var(--font-voice); font-size: var(--fs-figure); line-height: var(--lh-figure); font-weight: var(--fw-semibold); }
+.avg dd.o { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); white-space: nowrap; }
+
+.bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: var(--inset-bottom); background: var(--nav); border-top: 1px solid var(--outline-soft); }
+.bottomnav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.bottomnav li { flex: 1; min-width: 0; }
+.bottomnav a { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 80px; padding: var(--sp-3) 0 var(--sp-4); }
+.bottomnav .pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; transition: background var(--dur-base) var(--ease-out); }
+.bottomnav .lbl { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-medium); color: var(--ink-2); }
+.bottomnav [aria-current="page"] .pill { background: var(--surface-hover); }
+.bottomnav [aria-current="page"] .ic { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.bottomnav [aria-current="page"] .lbl { color: var(--ink); font-weight: var(--fw-bold); }
+
+@media (hover: hover) {
+  .help:hover, .step:hover { background: var(--surface); }
+  .bottomnav a:hover .pill { background: var(--surface-high); }
+  .bottomnav [aria-current="page"]:hover .pill { background: var(--surface-hover); }
+}
+.help:active, .step:active { transform: scale(0.98); }
+@media (max-width: 380px) {
+  .topbar { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  main { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .plate { --lab: 40px; }
+  .help { padding-right: var(--sp-3); }
+  .avg dd.f { min-width: 64px; }
+}
+/* Reduced motion: nothing here loops. The only motion is 100 to 220 ms state changes (press scale, nav pill), all cut to ~0. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="halo5"><stop offset="0" style="stop-color:var(--mood-great);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-great);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo4"><stop offset="0" style="stop-color:var(--mood-good);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-good);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo3"><stop offset="0" style="stop-color:var(--mood-okay);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-okay);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo2"><stop offset="0" style="stop-color:var(--mood-low);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-low);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo1"><stop offset="0" style="stop-color:var(--mood-rough);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-rough);stop-opacity:0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="hello">
+    <h1>Insights</h1>
+    <p class="date">November 12 to December 11</p>
+  </div>
+  <a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+</header>
+
+<main>
+  <section aria-labelledby="h-30">
+    <div class="rowhead">
+      <h2 id="h-30">Last 30 days</h2>
+      <p class="run"><strong>8 days in a row</strong></p>
+    </div>
+    <figure class="plate">
+      <!-- Tap targets: 30 columns are about 10 px wide, so no column is its own target. In Flutter the whole plot is one
+           GestureDetector (onTapDown, onHorizontalDragUpdate) that maps dx to the nearest column, index = round((dx - x0) / step),
+           and sets the focused day; the plot is 160 px or more tall. The 48 px previous-day and next-day buttons in the popover
+           give a second, precise way to move by one day. Semantics: one node for the plot with the day list below as its text alternative. -->
+      <div class="chart">
+        <div class="alt" aria-hidden="true">
+          <span style="top:10%">Great</span><span style="top:30%">Good</span><span style="top:50%">Okay</span><span style="top:70%">Low</span><span style="top:90%">Rough</span>
+        </div>
+        <div class="plot" id="plot" tabindex="0" role="group" aria-label="Thirty day chart. Left and right arrow keys move between days.">
+          <svg viewBox="0 0 300 160" aria-hidden="true" focusable="false">
+            <g class="grid"><line x1="0" y1="16" x2="300" y2="16"/><line x1="0" y1="48" x2="300" y2="48"/><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="112" x2="300" y2="112"/><line x1="0" y1="144" x2="300" y2="144"/></g>
+            <rect class="slot" x="285" y="4" width="10" height="152" rx="5"/>
+            <line class="leader" id="leader" x1="96.9" y1="4" x2="96.9" y2="156"/>
+            <path class="line" d="M10 48L19.7 80L29.3 48L39 16L48.6 48L58.3 80L67.9 80L77.6 112L87.2 112L96.9 144L106.6 144L116.2 112L125.9 112L135.5 80L145.2 80L154.8 144L164.5 112"/>
+            <path class="line" d="M183.8 80L193.4 48"/>
+            <path class="line" d="M212.8 48L222.4 48L232.1 48L241.7 16L251.4 48L261 80L270.7 48L280.3 16"/>
+            <g><circle cx="10" cy="48" r="11" fill="url(#halo4)"/><path d="M10 40.6Q10 48 17.4 48Q10 48 10 55.4Q10 48 2.6 48Q10 48 10 40.6Z" class="m4"/><circle cx="10" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="19.7" cy="80" r="10" fill="url(#halo3)"/><path d="M19.7 73.1Q19.7 80 26.6 80Q19.7 80 19.7 86.9Q19.7 80 12.8 80Q19.7 80 19.7 73.1Z" class="m3"/><circle cx="19.7" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="29.3" cy="48" r="11" fill="url(#halo4)"/><path d="M29.3 40.6Q29.3 48 36.7 48Q29.3 48 29.3 55.4Q29.3 48 21.9 48Q29.3 48 29.3 40.6Z" class="m4"/><circle cx="29.3" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="39" cy="16" r="12" fill="url(#halo5)"/><path d="M39 7.8Q39 16 47.2 16Q39 16 39 24.2Q39 16 30.8 16Q39 16 39 7.8Z" class="m5"/><circle cx="39" cy="16" r="3.6" class="m5"/></g>
+            <g><circle cx="48.6" cy="48" r="11" fill="url(#halo4)"/><path d="M48.6 40.6Q48.6 48 56 48Q48.6 48 48.6 55.4Q48.6 48 41.2 48Q48.6 48 48.6 40.6Z" class="m4"/><circle cx="48.6" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="58.3" cy="80" r="10" fill="url(#halo3)"/><path d="M58.3 73.1Q58.3 80 65.2 80Q58.3 80 58.3 86.9Q58.3 80 51.4 80Q58.3 80 58.3 73.1Z" class="m3"/><circle cx="58.3" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="67.9" cy="80" r="10" fill="url(#halo3)"/><path d="M67.9 73.1Q67.9 80 74.8 80Q67.9 80 67.9 86.9Q67.9 80 61 80Q67.9 80 67.9 73.1Z" class="m3"/><circle cx="67.9" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="77.6" cy="112" r="9" fill="url(#halo2)"/><path d="M77.6 105.6Q77.6 112 84 112Q77.6 112 77.6 118.4Q77.6 112 71.2 112Q77.6 112 77.6 105.6Z" class="m2"/><circle cx="77.6" cy="112" r="2.7" class="m2"/></g>
+            <g><circle cx="87.2" cy="112" r="9" fill="url(#halo2)"/><path d="M87.2 105.6Q87.2 112 93.6 112Q87.2 112 87.2 118.4Q87.2 112 80.8 112Q87.2 112 87.2 105.6Z" class="m2"/><circle cx="87.2" cy="112" r="2.7" class="m2"/></g>
+            <g><circle cx="96.9" cy="144" r="8.5" fill="url(#halo1)"/><path d="M96.9 138Q96.9 144 102.9 144Q96.9 144 96.9 150Q96.9 144 90.9 144Q96.9 144 96.9 138Z" class="m1"/><circle cx="96.9" cy="144" r="2.5" class="m1"/></g>
+            <g><circle cx="106.6" cy="144" r="8.5" fill="url(#halo1)"/><path d="M106.6 138Q106.6 144 112.6 144Q106.6 144 106.6 150Q106.6 144 100.6 144Q106.6 144 106.6 138Z" class="m1"/><circle cx="106.6" cy="144" r="2.5" class="m1"/></g>
+            <g><circle cx="116.2" cy="112" r="9" fill="url(#halo2)"/><path d="M116.2 105.6Q116.2 112 122.6 112Q116.2 112 116.2 118.4Q116.2 112 109.8 112Q116.2 112 116.2 105.6Z" class="m2"/><circle cx="116.2" cy="112" r="2.7" class="m2"/></g>
+            <g><circle cx="125.9" cy="112" r="9" fill="url(#halo2)"/><path d="M125.9 105.6Q125.9 112 132.3 112Q125.9 112 125.9 118.4Q125.9 112 119.5 112Q125.9 112 125.9 105.6Z" class="m2"/><circle cx="125.9" cy="112" r="2.7" class="m2"/></g>
+            <g><circle cx="135.5" cy="80" r="10" fill="url(#halo3)"/><path d="M135.5 73.1Q135.5 80 142.4 80Q135.5 80 135.5 86.9Q135.5 80 128.6 80Q135.5 80 135.5 73.1Z" class="m3"/><circle cx="135.5" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="145.2" cy="80" r="10" fill="url(#halo3)"/><path d="M145.2 73.1Q145.2 80 152.1 80Q145.2 80 145.2 86.9Q145.2 80 138.3 80Q145.2 80 145.2 73.1Z" class="m3"/><circle cx="145.2" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="154.8" cy="144" r="8.5" fill="url(#halo1)"/><path d="M154.8 138Q154.8 144 160.8 144Q154.8 144 154.8 150Q154.8 144 148.8 144Q154.8 144 154.8 138Z" class="m1"/><circle cx="154.8" cy="144" r="2.5" class="m1"/></g>
+            <g><circle cx="164.5" cy="112" r="9" fill="url(#halo2)"/><path d="M164.5 105.6Q164.5 112 170.9 112Q164.5 112 164.5 118.4Q164.5 112 158.1 112Q164.5 112 164.5 105.6Z" class="m2"/><circle cx="164.5" cy="112" r="2.7" class="m2"/></g>
+            <g><circle cx="183.8" cy="80" r="10" fill="url(#halo3)"/><path d="M183.8 73.1Q183.8 80 190.7 80Q183.8 80 183.8 86.9Q183.8 80 176.9 80Q183.8 80 183.8 73.1Z" class="m3"/><circle cx="183.8" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="193.4" cy="48" r="11" fill="url(#halo4)"/><path d="M193.4 40.6Q193.4 48 200.8 48Q193.4 48 193.4 55.4Q193.4 48 186 48Q193.4 48 193.4 40.6Z" class="m4"/><circle cx="193.4" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="212.8" cy="48" r="11" fill="url(#halo4)"/><path d="M212.8 40.6Q212.8 48 220.2 48Q212.8 48 212.8 55.4Q212.8 48 205.4 48Q212.8 48 212.8 40.6Z" class="m4"/><circle cx="212.8" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="222.4" cy="48" r="11" fill="url(#halo4)"/><path d="M222.4 40.6Q222.4 48 229.8 48Q222.4 48 222.4 55.4Q222.4 48 215 48Q222.4 48 222.4 40.6Z" class="m4"/><circle cx="222.4" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="232.1" cy="48" r="11" fill="url(#halo4)"/><path d="M232.1 40.6Q232.1 48 239.5 48Q232.1 48 232.1 55.4Q232.1 48 224.7 48Q232.1 48 232.1 40.6Z" class="m4"/><circle cx="232.1" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="241.7" cy="16" r="12" fill="url(#halo5)"/><path d="M241.7 7.8Q241.7 16 249.9 16Q241.7 16 241.7 24.2Q241.7 16 233.5 16Q241.7 16 241.7 7.8Z" class="m5"/><circle cx="241.7" cy="16" r="3.6" class="m5"/></g>
+            <g><circle cx="251.4" cy="48" r="11" fill="url(#halo4)"/><path d="M251.4 40.6Q251.4 48 258.8 48Q251.4 48 251.4 55.4Q251.4 48 244 48Q251.4 48 251.4 40.6Z" class="m4"/><circle cx="251.4" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="261" cy="80" r="10" fill="url(#halo3)"/><path d="M261 73.1Q261 80 267.9 80Q261 80 261 86.9Q261 80 254.1 80Q261 80 261 73.1Z" class="m3"/><circle cx="261" cy="80" r="2.9" class="m3"/></g>
+            <g><circle cx="270.7" cy="48" r="11" fill="url(#halo4)"/><path d="M270.7 40.6Q270.7 48 278.1 48Q270.7 48 270.7 55.4Q270.7 48 263.3 48Q270.7 48 270.7 40.6Z" class="m4"/><circle cx="270.7" cy="48" r="3.2" class="m4"/></g>
+            <g><circle cx="280.3" cy="16" r="12" fill="url(#halo5)"/><path d="M280.3 7.8Q280.3 16 288.5 16Q280.3 16 280.3 24.2Q280.3 16 272.1 16Q280.3 16 280.3 7.8Z" class="m5"/><circle cx="280.3" cy="16" r="3.6" class="m5"/></g>
+            <circle class="ring" id="ring" cx="96.9" cy="144" r="8"/>
+          </svg>
+        </div>
+        <div class="ticks" aria-hidden="true">
+          <span style="left:3.3%">Nov 12</span><span style="left:25.9%">Nov 19</span><span style="left:48.4%">Nov 26</span><span style="left:70.9%">Dec 3</span><span class="pre" style="left:93.4%">Dec 10</span>
+          <i style="left:96.7%"></i><span class="now">Today</span>
+        </div>
+      </div>
+      <div class="pop" id="pop">
+        <p class="txt" role="status" aria-live="polite"><span class="d" id="pd">Sat Nov 21, Rough</span><span class="n" id="pn">Barely slept. Everything felt heavy.</span></p>
+        <button class="step" id="prev" type="button" aria-label="Previous day"><span class="ic" aria-hidden="true">chevron_left</span></button>
+        <button class="step" id="next" type="button" aria-label="Next day"><span class="ic" aria-hidden="true">chevron_right</span></button>
+      </div>
+      <ol class="sr" id="days"></ol>
+    </figure>
+    <p class="legend">Each star is a check-in. Higher and brighter means a better day. The dashed slot is today, not yet logged.</p>
+  </section>
+
+  <section aria-labelledby="h-mood">
+    <div class="rowhead"><h2 id="h-mood">Check-ins by mood</h2></div>
+    <ul class="list">
+      <li class="item"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="25.6" fill="url(#halo5)"/><path d="M20 2.1Q20 20 37.9 20Q20 20 20 37.9Q20 20 2.1 20Q20 20 20 2.1Z" class="m5"/><circle cx="20" cy="20" r="8.5" class="m5"/></svg><span class="w">Great</span><span class="c">3</span></li>
+      <li class="item"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="21.8" fill="url(#halo4)"/><path d="M20 5.2Q20 20 34.8 20Q20 20 20 34.8Q20 20 5.2 20Q20 20 20 5.2Z" class="m4"/><circle cx="20" cy="20" r="7.3" class="m4"/></svg><span class="w">Good</span><span class="c">10</span></li>
+      <li class="item"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.1" fill="url(#halo3)"/><path d="M20 8.2Q20 20 31.8 20Q20 20 20 31.8Q20 20 8.2 20Q20 20 20 8.2Z" class="m3"/><circle cx="20" cy="20" r="6" class="m3"/></svg><span class="w">Okay</span><span class="c">7</span></li>
+      <li class="item"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14.3" fill="url(#halo2)"/><path d="M20 10Q20 20 30 20Q20 20 20 30Q20 20 10 20Q20 20 20 10Z" class="m2"/><circle cx="20" cy="20" r="4.8" class="m2"/></svg><span class="w">Low</span><span class="c">6</span></li>
+      <li class="item"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="12" fill="url(#halo1)"/><path d="M20 11.6Q20 20 28.4 20Q20 20 20 28.4Q20 20 11.6 20Q20 20 20 11.6Z" class="m1"/><circle cx="20" cy="20" r="3.5" class="m1"/></svg><span class="w">Rough</span><span class="c">3</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-avg">
+    <div class="rowhead"><h2 id="h-avg">Averages</h2></div>
+    <dl class="avg">
+      <div><dt>December so far</dt><dd class="d">10 check-ins on 9 of 10 days</dd><dd class="f">4.1</dd><dd class="o">out of 5</dd></div>
+      <div><dt>November 12 to 30</dt><dd class="d">19 check-ins on 18 of 19 days</dd><dd class="f">2.6</dd><dd class="o">out of 5</dd></div>
+    </dl>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Main">
+  <ul>
+    <li><a href="#home"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></a></li>
+    <li><a href="#chat"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></a></li>
+    <li><a href="#journal"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></a></li>
+    <li><a href="#library"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></a></li>
+    <li><a href="#insights" aria-current="page"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></a></li>
+  </ul>
+</nav>
+
+<script>
+(function () {
+  var S = [4,3,4,5,4,3,3,2,2,1,1,2,2,3,3,1,2,0,3,4,0,4,4,4,5,4,3,4,5,0];
+  var N = { 2:'Good walk after lunch.', 6:'Long day, tired but okay.', 8:'Deadline pressure, couldn\'t switch off.', 9:'Barely slept. Everything felt heavy.', 11:'Talked to my sister. Helped a little.', 15:'Argument at work. Replaying it all night.', 18:'Slept 7 hours for the first time in a week.', 21:'Went outside before work.', 24:'Long phone call with a friend.', 28:'Finished the thing I\'d been avoiding.' };
+  N[2] = 'Good walk after lunch.'; // Nov 14
+  var W = ['', 'Rough', 'Low', 'Okay', 'Good', 'Great'], Y = { 5:16, 4:48, 3:80, 2:112, 1:144 };
+  var DN = ['Thu','Fri','Sat','Sun','Mon','Tue','Wed'], FN = ['Thursday','Friday','Saturday','Sunday','Monday','Tuesday','Wednesday'];
+  function date(i) { var d = 12 + i; return d <= 30 ? ['Nov', d] : ['Dec', d - 30]; }
+  function x(i) { return 10 + i * 280 / 29; }
+  var ol = document.getElementById('days');
+  S.forEach(function (m, i) { var dd = date(i), li = document.createElement('li');
+    li.textContent = FN[i % 7] + ', ' + (dd[0] === 'Nov' ? 'November ' : 'December ') + dd[1] + ': ' + (i === 29 ? 'not yet today' : m ? W[m] : 'no check-in'); ol.appendChild(li); });
+  var cur = 9;
+  function show(i) {
+    cur = Math.max(0, Math.min(29, i)); var m = S[cur], dd = date(cur);
+    document.getElementById('ring').setAttribute('cx', x(cur)); document.getElementById('ring').setAttribute('cy', m ? Y[m] : 80);
+    document.getElementById('ring').style.display = m ? '' : 'none';
+    var l = document.getElementById('leader'); l.setAttribute('x1', x(cur)); l.setAttribute('x2', x(cur));
+    document.getElementById('pd').textContent = DN[cur % 7] + ' ' + dd[0] + ' ' + dd[1] + (cur === 29 ? ', not yet today' : m ? ', ' + W[m] : ', no check-in');
+    document.getElementById('pn').textContent = cur === 29 ? 'Nothing logged yet today.' : (m ? (N[cur] || 'No note.') : 'Nothing logged this day.');
+  }
+  var plot = document.getElementById('plot');
+  plot.addEventListener('pointerdown', function (e) { var r = plot.getBoundingClientRect(); show(Math.round(((e.clientX - r.left) / r.width * 300 - 10) * 29 / 280)); });
+  plot.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+})();
+</script>
+</body>
+</html>

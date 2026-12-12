@@ -367,6 +367,14 @@ class AppTheme {
   // ═══════════════════════════════════════════════════════════════════════
   // Shared Text Theme Builder
   // ═══════════════════════════════════════════════════════════════════════
+  @visibleForTesting
+  static TextTheme buildTextThemeForTest(
+    TextTheme interBase,
+    TextTheme jakartaBase,
+    Brightness brightness,
+  ) =>
+      _buildTextTheme(interBase, jakartaBase, brightness);
+
   static TextTheme _buildTextTheme(
     TextTheme interBase,
     TextTheme jakartaBase,
@@ -377,7 +385,9 @@ class AppTheme {
     final secondary =
         isLight ? AppColors.textSecondary : AppColors.darkTextSecondary;
 
-    return interBase.copyWith(
+    // Every style gets the theme's ink first; the base text themes default to
+    // near-black, which vanished on the dark surfaces (emergency row titles).
+    return interBase.apply(bodyColor: primary, displayColor: primary).copyWith(
       displayLarge: jakartaBase.displayLarge?.copyWith(
         color: primary,
         fontWeight: FontWeight.w700,

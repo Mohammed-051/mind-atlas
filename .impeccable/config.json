@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "design/screens/chat.html"
+        ],
+        "createdAt": "2026-12-11T16:07:58.823Z",
+        "reason": "Manager decision: the typing dots show a reply genuinely in progress (live state, ends when the reply lands), with the words 'Writing a reply' beside it and a static reduced-motion path"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "design/system/components.html"
+        ],
+        "createdAt": "2026-12-11T16:08:28.710Z",
+        "reason": "Manager decision: 2px full mood-colour border on a 14px-radius tile is the system's selected state, not an accent bar"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design/system/components.html"
+        ],
+        "createdAt": "2026-12-11T16:08:28.836Z",
+        "reason": "Manager decision: flagged pairs are disabled-state demos (45% opacity nav item, disabled buttons); WCAG 1.4.3 exempts inactive controls"
+      }
+    ]
+  }
+}

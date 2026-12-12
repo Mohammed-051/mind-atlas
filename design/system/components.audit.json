@@ -1,0 +1,337 @@
+{
+  "viewport": {
+    "innerWidth": 412,
+    "innerHeight": 915,
+    "devicePixelRatio": 2
+  },
+  "fonts": {
+    "faces": [
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Literata",
+        "weight": "400 700",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "unloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "Material Symbols Rounded",
+        "weight": "400",
+        "status": "loaded"
+      }
+    ],
+    "computed": [
+      {
+        "el": "body",
+        "fontFamily": "\"Source Sans 3\", Roboto, system-ui, sans-serif",
+        "first": "Source Sans 3",
+        "loaded": true
+      },
+      {
+        "el": "body>h1",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(1)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(2)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(3)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(4)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(5)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(6)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(7)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      },
+      {
+        "el": "body>h2:nth-of-type(8)",
+        "fontFamily": "Literata, Georgia, \"Times New Roman\", serif",
+        "first": "Literata",
+        "loaded": true
+      }
+    ]
+  },
+  "horizontalOverflow": {
+    "page": false,
+    "scrollWidth": 412,
+    "elements": []
+  },
+  "clippedText": [],
+  "contrast": {
+    "checked": 133,
+    "failures": [
+      {
+        "el": "body>div.grid:nth-of-type(4)>button.btn:nth-of-type(2)",
+        "text": "Logged",
+        "fg": [
+          133,
+          138,
+          196
+        ],
+        "bg": [
+          35,
+          41,
+          112
+        ],
+        "approx": false,
+        "size": 15,
+        "weight": 700,
+        "ratio": 3.96,
+        "required": 4.5
+      },
+      {
+        "el": "body>div.pair:nth-of-type(5)>button.btn:nth-of-type(2)",
+        "text": "Start breathing",
+        "fg": [
+          133,
+          138,
+          196
+        ],
+        "bg": [
+          35,
+          41,
+          112
+        ],
+        "approx": false,
+        "size": 15,
+        "weight": 700,
+        "ratio": 3.96,
+        "required": 4.5
+      },
+      {
+        "el": "body>div.pair:nth-of-type(5)>button.btn:nth-of-type(4)",
+        "text": "Not now",
+        "fg": [
+          133,
+          138,
+          196
+        ],
+        "bg": [
+          35,
+          41,
+          112
+        ],
+        "approx": false,
+        "size": 15,
+        "weight": 700,
+        "ratio": 3.96,
+        "required": 4.5
+      }
+    ]
+  },
+  "tapTargets": [
+    {
+      "el": "body>div.pair:nth-of-type(2)>a.help",
+      "w": 180.32,
+      "h": 47.04,
+      "name": "supportGet help"
+    },
+    {
+      "el": "body>div.grid:nth-of-type(3)>button.btn:nth-of-type(3)",
+      "w": 374.3,
+      "h": 47.28,
+      "name": "Log mood"
+    }
+  ],
+  "unnamedControls": [],
+  "images": []
+}

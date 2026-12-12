@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../features/chat/chat_provider.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/library/library_screen.dart';
@@ -9,7 +11,7 @@ import '../../features/mood/home_screen.dart';
 import '../../shared/widgets/glass_bottom_nav.dart';
 
 /// Main app shell with floating glass bottom navigation.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   final int initialIndex;
 
   const AppShell({super.key, required this.initialIndex});
@@ -17,7 +19,7 @@ class AppShell extends StatelessWidget {
   static const _routes = ['/', '/chat', '/library', '/support'];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final screens = [
       const HomeScreen(),
       const ChatScreen(),
@@ -50,7 +52,12 @@ class AppShell extends StatelessWidget {
             child: GlassBottomNav(
               currentIndex: initialIndex,
               items: items,
-              onTap: (index) => context.go(_routes[index]),
+              onTap: (index) {
+                if (_routes[index] == '/chat') {
+                  ref.read(chatProvider.notifier).refreshLock();
+                }
+                context.go(_routes[index]);
+              },
             ),
           ),
         ],

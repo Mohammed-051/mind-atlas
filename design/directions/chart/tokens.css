@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --sky-zenith: #0b0d2e;
+  --sky-horizon: #131842;
+  --sky: linear-gradient(180deg, var(--sky-zenith) 0%, var(--sky-horizon) 100%);
+  --plate: #080a24;
+  --nav: #10143b;
+  --raised: #171c4d;
+  --raised-strong: #222968;
+
+  /* text */
+  --text-1: #eef0ff;
+  --text-2: #b9bfea;
+  --text-3: #9aa2d8;
+  --text-on-selection: #ffffff;
+
+  /* lines */
+  --stroke: #6670ba;
+  --hairline: #2a3175;
+  --chart-grid: #232a6b;
+  --chart-line: #8791d6;
+
+  /* action */
+  --primary: #e1e6ff;
+  --on-primary: #0b0d2e;
+  --primary-hover: #f2f4ff;
+  --primary-pressed: #c7cffb;
+  --focus: #c9d1ff;
+  --selection: #3a4398;
+
+  /* mood marks, light to dim */
+  --mood-5: #fff3cf;
+  --mood-4: #f2d27f;
+  --mood-3: #a3b3fa;
+  --mood-2: #8b74dc;
+  --mood-1: #c0517f;
+
+  /* type */
+  --font-ui: "Hanken Grotesk", system-ui, sans-serif;
+  --font-head: "Source Serif 4", Georgia, serif;
+  --fs-chart: 11px;
+  --fs-label: 12px;
+  --fs-caption: 13px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-h2: 18px;
+  --fs-title: 22px;
+  --lh-chart: 14px;
+  --lh-label: 16px;
+  --lh-caption: 18px;
+  --lh-small: 20px;
+  --lh-body: 24px;
+  --lh-h2: 24px;
+  --lh-title: 28px;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --inset-top: 28px;
+  --inset-bottom: 16px;
+  --target: 48px;
+  --nav-height: 80px;
+
+  /* radii */
+  --radius-field: 8px;
+  --radius-tile: 12px;
+  --radius-plate: 12px;
+  --radius-pill: 999px;
+
+  /* elevation */
+  --elev-flat: none;
+  --elev-sheet: 0 -4px 16px rgba(4, 5, 24, 0.55);
+
+  /* motion */
+  --dur-press: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-draw: 700ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);
+}

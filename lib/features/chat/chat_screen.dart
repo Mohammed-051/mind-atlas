@@ -17,7 +17,8 @@ class ChatScreen extends ConsumerStatefulWidget {
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends ConsumerState<ChatScreen> {
+class _ChatScreenState extends ConsumerState<ChatScreen>
+    with WidgetsBindingObserver {
   final TextEditingController _textController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final FocusNode _focusNode = FocusNode();
@@ -25,6 +26,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Initialize chat session (loads persisted messages or creates new session)
     Future.microtask(() {
       ref.read(chatProvider.notifier).initializeChat();
@@ -32,7 +34,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(chatProvider.notifier).refreshLock();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _textController.dispose();
     _scrollController.dispose();
     _focusNode.dispose();
@@ -51,24 +61,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
-  /// CRITICAL: Crisis Intervention Protocol
-  void _handleSubmit(String text) {
+  /// Composer and chips both come here. The notifier runs the crisis check
+  /// first; on `crisis` it has already locked chat, so we only navigate.
+  Future<void> _submit(String text) async {
     if (text.trim().isEmpty) return;
-
-    final notifier = ref.read(chatProvider.notifier);
-
-    // ── Crisis keyword detection ──────────────────────
-    if (notifier.containsCrisisKeyword(text)) {
-      notifier.lockChat();
-      _textController.clear();
-      // Immediately route to emergency screen
-      context.push('/emergency');
-      return;
-    }
-
-    notifier.sendMessage(text);
     _textController.clear();
-    _scrollToBottom();
+    final result = await ref.read(chatProvider.notifier).sendMessage(text);
+    if (!mounted) return;
+    switch (result) {
+      case SendResult.crisis:
+        context.push('/emergency');
+      case SendResult.sent:
+        _scrollToBottom();
+      case SendResult.ignored:
+        // Not sent (loading, sign-in needed): give the text back.
+        if (_textController.text.isEmpty) _textController.text = text;
+    }
   }
 
   @override
@@ -140,21 +148,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ],
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () => ref.read(chatProvider.notifier).clearChat(),
-            icon: const Icon(Icons.refresh_rounded, size: 22),
-            tooltip: 'New conversation',
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: AmbientBackground(
         child: Column(
           children: [
             Expanded(
               child: chatState.messages.isEmpty
-                  ? _EmptyState()
+                  ? _EmptyState(onSend: _submit)
                   : ListView.builder(
                       controller: _scrollController,
                       padding: const EdgeInsets.symmetric(
@@ -265,11 +265,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         border: InputBorder.none,
                         isDense: true,
                       ),
-                      onSubmitted: _handleSubmit,
+                      onSubmitted: _submit,
                     ),
                   ),
                   IconButton(
-                    onPressed: () => _handleSubmit(_textController.text),
+                    onPressed: () => _submit(_textController.text),
                     icon: Icon(
                       Icons.send_rounded,
                       color: chatState.isLoading
@@ -288,6 +288,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 }
 
 class _EmptyState extends StatelessWidget {
+  final ValueChanged<String> onSend;
+  const _EmptyState({required this.onSend});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -331,11 +334,27 @@ class _EmptyState extends StatelessWidget {
               spacing: 10,
               runSpacing: 10,
               alignment: WrapAlignment.center,
-              children: const [
-                SuggestionChip(label: "Yes, let's try it", isPrimary: true),
-                SuggestionChip(label: 'Not right now', isPrimary: false),
-                SuggestionChip(label: 'I need to vent', isPrimary: true),
-                SuggestionChip(label: 'Help me relax', isPrimary: false),
+              children: [
+                SuggestionChip(
+                  label: "Yes, let's try it",
+                  isPrimary: true,
+                  onSelected: onSend,
+                ),
+                SuggestionChip(
+                  label: 'Not right now',
+                  isPrimary: false,
+                  onSelected: onSend,
+                ),
+                SuggestionChip(
+                  label: 'I need to vent',
+                  isPrimary: true,
+                  onSelected: onSend,
+                ),
+                SuggestionChip(
+                  label: 'Help me relax',
+                  isPrimary: false,
+                  onSelected: onSend,
+                ),
               ],
             ),
           ],
@@ -345,18 +364,20 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-class SuggestionChip extends ConsumerWidget {
+class SuggestionChip extends StatelessWidget {
   final String label;
   final bool isPrimary;
+  final ValueChanged<String> onSelected;
 
   const SuggestionChip({
     super.key,
     required this.label,
     required this.isPrimary,
+    required this.onSelected,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final borderColor = isPrimary
         ? AppColors.primary
@@ -369,9 +390,7 @@ class SuggestionChip extends ConsumerWidget {
         : Colors.white.withValues(alpha: 0.04);
 
     return GestureDetector(
-      onTap: () {
-        ref.read(chatProvider.notifier).sendMessage(label);
-      },
+      onTap: () => onSelected(label),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(

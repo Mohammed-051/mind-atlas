@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=air,auto_stories,chat_bubble,chevron_right,edit_note,home,insights,support&amp;display=block">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; scrollbar-color: var(--outline-soft) transparent; }
+body {
+  min-height: 100vh;
+  padding-top: var(--inset-top);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+  background-color: var(--sky-base);
+  background-image:
+    radial-gradient(130% 30% at 50% 100%, var(--horizon), transparent 72%),
+    linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-base) 100%);
+  background-repeat: no-repeat;
+}
+::selection { background: var(--selection); color: var(--on-selection); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; left: -9999px; top: auto; white-space: nowrap; }
+.ic {
+  font-family: "Material Symbols Rounded";
+  font-weight: var(--fw-regular);
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  display: inline-block;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* top app bar */
+.topbar { display: flex; align-items: center; gap: var(--sp-2); min-height: 60px; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); }
+.hello { flex: 1; min-width: 0; }
+h1 { font-family: var(--font-voice); font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--fw-semibold); text-wrap: balance; }
+.date { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.help {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--target); padding: 0 var(--sp-4) 0 var(--sp-3);
+  border-radius: var(--r-pill); background: var(--surface);
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.help .ic { font-size: 22px; color: var(--ink-2); }
+.avatar {
+  flex: none; width: var(--target); height: var(--target); border-radius: 50%;
+  border: 1px solid var(--outline-soft); background: var(--surface-high);
+  font-family: var(--font-voice); font-size: var(--fs-title); font-weight: var(--fw-semibold); line-height: 1;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+
+main { padding: 0 var(--sp-4) calc(80px + var(--inset-bottom) + var(--sp-4)); }
+section + section { margin-top: var(--sp-4); }
+.rowhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+h2 { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); text-wrap: balance; }
+.stamp { font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-3); white-space: nowrap; }
+.run { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap; }
+
+/* tonight's check-in */
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); }
+.mood { position: relative; display: block; cursor: pointer; }
+.mood input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  height: 66px; padding: 2px 2px 4px;
+  border: 2px solid transparent; border-radius: var(--r-m); background: var(--surface);
+  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.tile svg { display: block; width: 36px; height: 36px; overflow: visible; transition: transform var(--dur-base) var(--ease-out); }
+.tile .w { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-medium); color: var(--ink-2); }
+.m5 { --m: var(--mood-great); } .m4 { --m: var(--mood-good); } .m3 { --m: var(--mood-okay); } .m2 { --m: var(--mood-low); } .m1 { --m: var(--mood-rough); }
+svg .m5, svg .m4, svg .m3, svg .m2, svg .m1 { fill: var(--m); }
+.mood input:checked + .tile { background: var(--surface-high); border-color: var(--m); }
+.mood input:checked + .tile .w { color: var(--ink); font-weight: var(--fw-bold); }
+.mood input:checked + .tile svg { transform: scale(1.08); }
+.mood input:focus-visible + .tile { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mood input:disabled + .tile { opacity: 0.45; }
+
+.field { position: relative; margin-top: var(--sp-3); }
+.field input {
+  display: block; width: 100%; height: 52px; padding: 20px var(--sp-4) 4px;
+  border: 0; border-bottom: 2px solid var(--outline); border-radius: var(--r-s) var(--r-s) 0 0;
+  background: var(--surface); caret-color: var(--caret); font-size: var(--fs-body);
+  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
+}
+.field input::placeholder { color: transparent; }
+.field label { position: absolute; inset: 0; padding: 0 var(--sp-4); color: var(--ink-3); pointer-events: none; }
+.field label span {
+  display: block; padding-top: 15px; font-size: var(--fs-body); line-height: var(--lh-meta); transform-origin: left top;
+  transition: transform var(--dur-fast) var(--ease-std);
+}
+.field input:focus + label span, .field input:not(:placeholder-shown) + label span { transform: translateY(-11px) scale(0.8); }
+.field input:focus { outline: none; border-bottom-color: var(--focus); background: var(--surface-high); }
+.field input:focus-visible { outline: none; }
+.field input:disabled { opacity: 0.45; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  width: 100%; min-height: 48px; margin-top: var(--sp-3); padding: 0 var(--sp-6);
+  border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary);
+  font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold);
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.status { margin-top: var(--sp-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.status:empty { display: none; }
+
+/* the observing strip */
+.plate { margin: 0; padding: var(--sp-2) var(--sp-2) var(--sp-2); border: 1px solid var(--outline-soft); border-radius: var(--r-l); background: var(--plate); }
+.sky { display: block; width: 100%; height: auto; overflow: visible; }
+.sky .grid line { stroke: var(--outline-soft); stroke-width: 1.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+.sky .slot { fill: none; stroke: var(--outline); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity var(--dur-base) var(--ease-std); }
+.sky .line, .sky .link-new { fill: none; stroke: var(--constellation); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.sky .link-new { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sky .tonight { opacity: 0; }
+.sky .tonight.on { opacity: 1; }
+.sky .tonight.on .link-new { stroke-dashoffset: 0; animation: draw var(--dur-line) var(--ease-out) both; }
+.sky .tonight.on .star-new { transform-box: fill-box; transform-origin: center; animation: ignite var(--dur-star) var(--ease-out) var(--dur-base) both; }
+.sky.logged .slot { opacity: 0; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ignite { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+.nights { display: grid; grid-template-columns: repeat(7, 1fr); margin: var(--sp-1) 0 0; padding: 0; list-style: none; }
+.night { text-align: center; min-width: 0; }
+.night .w { display: block; font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-semibold); color: var(--ink-2); white-space: nowrap; }
+.night .w.none { font-weight: var(--fw-medium); color: var(--ink-3); }
+.night .axis { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--outline-soft); }
+.night .wd { display: block; font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-3); }
+.night .n { display: inline-block; font-family: var(--font-voice); font-size: var(--fs-body); line-height: 20px; font-weight: var(--fw-semibold); color: var(--ink); }
+.night[aria-current="date"] .n { box-shadow: inset 0 -2px 0 var(--primary); }
+.legend { margin-top: var(--sp-2); font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); text-wrap: pretty; }
+
+/* more for tonight */
+.next { margin: 0; padding: 0; list-style: none; }
+.next li + li { border-top: 1px solid var(--outline-soft); }
+.row {
+  display: flex; align-items: center; gap: var(--sp-4); min-height: 52px; padding: 6px var(--sp-2);
+  border-radius: var(--r-m);
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.row .lead { flex: none; color: var(--primary); }
+.row .txt { flex: 1; min-width: 0; }
+.row .t { display: block; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); }
+.row .s { display: block; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-2); }
+.row .meta { flex: none; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--ink-3); }
+.row .chev { flex: none; color: var(--ink-3); }
+
+/* bottom navigation */
+.bottomnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding-bottom: var(--inset-bottom); background: var(--nav); border-top: 1px solid var(--outline-soft);
+}
+.bottomnav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.bottomnav li { flex: 1; min-width: 0; }
+.bottomnav a { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); min-height: 80px; padding: var(--sp-3) 0 var(--sp-4); }
+.bottomnav .pill { display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; transition: background var(--dur-base) var(--ease-out); }
+.bottomnav .lbl { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: var(--fw-medium); color: var(--ink-2); }
+.bottomnav [aria-current="page"] .pill { background: var(--surface-hover); }
+.bottomnav [aria-current="page"] .ic { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.bottomnav [aria-current="page"] .lbl { color: var(--ink); font-weight: var(--fw-bold); }
+
+/* states */
+@media (hover: hover) {
+  .help:hover, .avatar:hover { background: var(--surface-hover); }
+  .mood:hover .tile { background: var(--surface-hover); }
+  .btn:hover:not(:disabled) { background: var(--primary-hover); }
+  .row:hover { background: var(--surface); }
+  .bottomnav a:hover .pill { background: var(--surface-high); }
+  .bottomnav [aria-current="page"]:hover .pill { background: var(--surface-hover); }
+}
+.help:active, .avatar:active, .row:active { transform: scale(0.98); background: var(--surface-high); }
+.mood:active .tile { transform: scale(0.97); }
+.btn:active:not(:disabled) { background: var(--primary-press); transform: scale(0.985); }
+.btn:disabled { background: var(--disabled-fill); color: var(--disabled-ink); cursor: not-allowed; }
+.btn:focus-visible, .help:focus-visible, .avatar:focus-visible, .row:focus-visible, .bottomnav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 380px) {
+  .topbar { padding-left: var(--sp-3); }
+  main { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .moods { gap: 6px; }
+  .plate { padding-left: 6px; padding-right: 6px; }
+  .help { padding-right: var(--sp-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="halo5"><stop offset="0" style="stop-color:var(--mood-great);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-great);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo4"><stop offset="0" style="stop-color:var(--mood-good);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-good);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo3"><stop offset="0" style="stop-color:var(--mood-okay);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-okay);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo2"><stop offset="0" style="stop-color:var(--mood-low);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-low);stop-opacity:0"/></radialGradient>
+    <radialGradient id="halo1"><stop offset="0" style="stop-color:var(--mood-rough);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--mood-rough);stop-opacity:0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="hello">
+    <h1>Good evening, Nadia.</h1>
+    <p class="date">Friday, December 11</p>
+  </div>
+  <a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+  <button class="avatar" type="button" aria-label="Open profile">N</button>
+</header>
+
+<main>
+  <section aria-labelledby="h-checkin">
+    <div class="rowhead">
+      <h2 id="h-checkin">How are you feeling tonight?</h2>
+      <time class="stamp" datetime="21:41">9:41 pm</time>
+    </div>
+    <form id="checkin" novalidate>
+      <div class="moods" role="radiogroup" aria-labelledby="h-checkin">
+        <label class="mood m5"><input type="radio" name="mood" value="5"><span class="tile"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="25.6" fill="url(#halo5)"/><path d="M20 2.1Q20 20 37.9 20Q20 20 20 37.9Q20 20 2.1 20Q20 20 20 2.1Z" class="m5"/><circle cx="20" cy="20" r="8.5" class="m5"/></svg><span class="w">Great</span></span></label>
+        <label class="mood m4"><input type="radio" name="mood" value="4"><span class="tile"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="21.8" fill="url(#halo4)"/><path d="M20 5.2Q20 20 34.8 20Q20 20 20 34.8Q20 20 5.2 20Q20 20 20 5.2Z" class="m4"/><circle cx="20" cy="20" r="7.3" class="m4"/></svg><span class="w">Good</span></span></label>
+        <label class="mood m3"><input type="radio" name="mood" value="3"><span class="tile"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.1" fill="url(#halo3)"/><path d="M20 8.2Q20 20 31.8 20Q20 20 20 31.8Q20 20 8.2 20Q20 20 20 8.2Z" class="m3"/><circle cx="20" cy="20" r="6" class="m3"/></svg><span class="w">Okay</span></span></label>
+        <label class="mood m2"><input type="radio" name="mood" value="2"><span class="tile"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14.3" fill="url(#halo2)"/><path d="M20 11.3Q20 20 28.7 20Q20 20 20 28.7Q20 20 11.3 20Q20 20 20 11.3Z" class="m2"/><circle cx="20" cy="20" r="4.8" class="m2"/></svg><span class="w">Low</span></span></label>
+        <label class="mood m1"><input type="radio" name="mood" value="1"><span class="tile"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="10.5" fill="url(#halo1)"/><path d="M20 14.4Q20 20 25.6 20Q20 20 20 25.6Q20 20 14.4 20Q20 20 20 14.4Z" class="m1"/><circle cx="20" cy="20" r="3.5" class="m1"/></svg><span class="w">Rough</span></span></label>
+      </div>
+      <div class="field">
+        <input id="note" name="note" type="text" placeholder=" " autocomplete="off" enterkeyhint="done">
+        <label for="note"><span>Note (optional)</span></label>
+      </div>
+      <button class="btn" id="log" type="submit">Log mood</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-week">
+    <div class="rowhead">
+      <h2 id="h-week">Last seven days</h2>
+      <p class="run"><strong id="run">8 days in a row</strong></p>
+    </div>
+    <figure class="plate">
+      <svg class="sky" id="sky" viewBox="0 4 350 94" aria-hidden="true" focusable="false">
+        <g class="grid"><line x1="4" y1="15" x2="346" y2="15"/><line x1="4" y1="34" x2="346" y2="34"/><line x1="4" y1="53" x2="346" y2="53"/><line x1="4" y1="72" x2="346" y2="72"/><line x1="4" y1="91" x2="346" y2="91"/></g>
+        <rect class="slot" x="303" y="5" width="44" height="91" rx="10"/>
+        <path class="line" d="M25 34L75 15L125 34L175 53L225 34L275 15"/>
+        <g>
+<g><circle cx="25" cy="34" r="17.7" fill="url(#halo4)"/><path d="M25 23.4Q25 34 35.6 34Q25 34 25 44.6Q25 34 14.4 34Q25 34 25 23.4Z" class="m4"/><circle cx="25" cy="34" r="5.2" class="m4"/></g>
+<g><circle cx="75" cy="15" r="20.7" fill="url(#halo5)"/><path d="M75 2.2Q75 15 87.8 15Q75 15 75 27.8Q75 15 62.2 15Q75 15 75 2.2Z" class="m5"/><circle cx="75" cy="15" r="6.1" class="m5"/></g>
+<g><circle cx="125" cy="34" r="17.7" fill="url(#halo4)"/><path d="M125 23.4Q125 34 135.6 34Q125 34 125 44.6Q125 34 114.4 34Q125 34 125 23.4Z" class="m4"/><circle cx="125" cy="34" r="5.2" class="m4"/></g>
+<g><circle cx="175" cy="53" r="14.6" fill="url(#halo3)"/><path d="M175 44.6Q175 53 183.4 53Q175 53 175 61.4Q175 53 166.6 53Q175 53 175 44.6Z" class="m3"/><circle cx="175" cy="53" r="4.3" class="m3"/></g>
+<g><circle cx="225" cy="34" r="17.7" fill="url(#halo4)"/><path d="M225 23.4Q225 34 235.6 34Q225 34 225 44.6Q225 34 214.4 34Q225 34 225 23.4Z" class="m4"/><circle cx="225" cy="34" r="5.2" class="m4"/></g>
+<g><circle cx="275" cy="15" r="20.7" fill="url(#halo5)"/><path d="M275 2.2Q275 15 287.8 15Q275 15 275 27.8Q275 15 262.2 15Q275 15 275 2.2Z" class="m5"/><circle cx="275" cy="15" r="6.1" class="m5"/></g>
+        </g>
+        <g class="tonight" id="tonight"><path class="link-new" id="link-new" pathLength="1" d="M275 15L325 53"/><g class="star-new" id="star-new"></g></g>
+      </svg>
+      <ol class="nights" aria-label="Check-ins, last seven days">
+        <li class="night"><span class="sr">Saturday, December 5: Good</span><span class="w" aria-hidden="true">Good</span><div class="axis" aria-hidden="true"><span class="wd">Sat</span><span class="n">5</span></div></li>
+        <li class="night"><span class="sr">Sunday, December 6: Great</span><span class="w" aria-hidden="true">Great</span><div class="axis" aria-hidden="true"><span class="wd">Sun</span><span class="n">6</span></div></li>
+        <li class="night"><span class="sr">Monday, December 7: Good</span><span class="w" aria-hidden="true">Good</span><div class="axis" aria-hidden="true"><span class="wd">Mon</span><span class="n">7</span></div></li>
+        <li class="night"><span class="sr">Tuesday, December 8: Okay</span><span class="w" aria-hidden="true">Okay</span><div class="axis" aria-hidden="true"><span class="wd">Tue</span><span class="n">8</span></div></li>
+        <li class="night"><span class="sr">Wednesday, December 9: Good</span><span class="w" aria-hidden="true">Good</span><div class="axis" aria-hidden="true"><span class="wd">Wed</span><span class="n">9</span></div></li>
+        <li class="night"><span class="sr">Thursday, December 10: Great</span><span class="w" aria-hidden="true">Great</span><div class="axis" aria-hidden="true"><span class="wd">Thu</span><span class="n">10</span></div></li>
+        <li class="night" aria-current="date"><span class="sr" id="today-sr">Friday, December 11: not yet today</span><span class="w none" id="today-word" aria-hidden="true">Not yet</span><div class="axis" aria-hidden="true"><span class="wd">Fri</span><span class="n">11</span></div></li>
+      </ol>
+    </figure>
+    <p class="legend">Each star is a check-in. Higher and brighter means a better day.</p>
+  </section>
+
+  <section aria-labelledby="h-more">
+    <h2 id="h-more" style="margin-bottom:var(--sp-1)">More for tonight</h2>
+    <ul class="next">
+      <li><a class="row" href="#chat"><span class="ic lead" aria-hidden="true">chat_bubble</span><span class="txt"><span class="t">Talk in Chat</span><span class="s">Share what's on your mind</span></span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+      <li><a class="row" href="#breathing"><span class="ic lead" aria-hidden="true">air</span><span class="txt"><span class="t">Start breathing</span><span class="s">Box breathing, 8 slow rounds</span></span><span class="meta">2 min</span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+      <li><a class="row" href="#journal"><span class="ic lead" aria-hidden="true">edit_note</span><span class="txt"><span class="t">Write an entry</span><span class="s">What took up the most space in your head today?</span></span><span class="ic chev" aria-hidden="true">chevron_right</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Main">
+  <ul>
+    <li><a href="#home" aria-current="page"><span class="pill"><span class="ic" aria-hidden="true">home</span></span><span class="lbl">Home</span></a></li>
+    <li><a href="#chat"><span class="pill"><span class="ic" aria-hidden="true">chat_bubble</span></span><span class="lbl">Chat</span></a></li>
+    <li><a href="#journal"><span class="pill"><span class="ic" aria-hidden="true">edit_note</span></span><span class="lbl">Journal</span></a></li>
+    <li><a href="#library"><span class="pill"><span class="ic" aria-hidden="true">auto_stories</span></span><span class="lbl">Library</span></a></li>
+    <li><a href="#insights"><span class="pill"><span class="ic" aria-hidden="true">insights</span></span><span class="lbl">Insights</span></a></li>
+  </ul>
+</nav>
+
+<script>
+(function () {
+  var f = document.getElementById('checkin'), st = document.getElementById('status'), btn = document.getElementById('log');
+  var Y = { 5: 15, 4: 34, 3: 53, 2: 72, 1: 91 }, W = { 5: 'Great', 4: 'Good', 3: 'Okay', 2: 'Low', 1: 'Rough' };
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = +f.elements.mood.value;
+    if (!m) { st.textContent = 'Choose how you feel first.'; return; }
+    var x = 325, y = Y[m], r = 1.6 + 0.9 * m, s = 4 + 2.2 * (m - 1);
+    var d = 'M' + x + ' ' + (y - s) + 'Q' + x + ' ' + y + ' ' + (x + s) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + s) + 'Q' + x + ' ' + y + ' ' + (x - s) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - s) + 'Z';
+    document.getElementById('star-new').innerHTML =
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 3.4) + '" fill="url(#halo' + m + ')"/><path d="' + d + '" class="m' + m + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="m' + m + '"/>';
+    document.getElementById('link-new').setAttribute('d', 'M275 15L' + x + ' ' + y);
+    document.getElementById('tonight').classList.add('on');
+    document.getElementById('sky').classList.add('logged');
+    var w = document.getElementById('today-word'); w.textContent = W[m]; w.classList.remove('none');
+    document.getElementById('today-sr').textContent = 'Friday, December 11: ' + W[m];
+    document.getElementById('run').textContent = '9 days in a row';
+    st.textContent = 'Logged for tonight.';
+    btn.disabled = true; btn.textContent = 'Logged';
+  });
+})();
+</script>
+</body>
+</html>

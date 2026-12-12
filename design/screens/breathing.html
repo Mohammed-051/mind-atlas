@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind Atlas, Box breathing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=pause,play_arrow,support&amp;display=block">
+<link rel="stylesheet" href="../system/tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--sky-base); -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; display: flex; flex-direction: column;
+  padding-top: var(--inset-top); padding-bottom: var(--inset-bottom);
+  font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink); background-color: var(--sky-base);
+  background-image: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 420px, var(--sky-base) 100%);
+  background-repeat: no-repeat;
+}
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; z-index: -1; background: radial-gradient(ellipse 100% 100% at 50% 100%, var(--horizon), transparent); }
+::selection { background: var(--selection); color: var(--on-selection); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ic {
+  font-family: "Material Symbols Rounded"; font-weight: var(--fw-regular); font-style: normal;
+  font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap;
+  direction: ltr; display: inline-block; font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; -webkit-font-smoothing: antialiased;
+}
+
+/* top bar: title at left, Get help outlined pill at right. End session is the button below. No bottom nav on this screen. */
+.topbar { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 64px; padding: var(--sp-2) var(--sp-4); }
+h1 { flex: 1; min-width: 0; font-family: var(--font-voice); font-size: var(--fs-hero); line-height: var(--lh-hero); font-weight: var(--fw-semibold); text-wrap: balance; }
+.help {
+  flex: none; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: var(--target); padding: 0 var(--sp-4) 0 var(--sp-3);
+  border: 1px solid var(--edge); border-radius: var(--r-pill); background: transparent; text-decoration: none; color: inherit;
+  font-size: var(--fs-label); line-height: var(--lh-label); font-weight: var(--fw-semibold); white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.help .ic { font-size: 22px; color: var(--ink-2); }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 var(--sp-4); }
+.rule { color: var(--ink-2); font-size: var(--fs-label); line-height: var(--lh-label); text-align: center; margin-top: var(--sp-1); }
+
+/* the one star. Scale runs 0.45 (small, near Rough) to 1 (Great size). Transform only. */
+.stage { flex: 1; min-height: 232px; display: grid; place-items: center; width: 100%; }
+.star { width: 260px; height: 260px; transform: scale(0.72); will-change: transform; }
+.star svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.m5 { fill: var(--ink); }
+.running .star { animation: breathe calc(var(--dur-breath) * 4) infinite both; animation-delay: -1.5s; }
+.paused .star { animation-play-state: paused; }
+/* in 4s swell, hold 4s, out 4s shrink, hold 4s. Each moving segment carries the breath ease. */
+@keyframes breathe {
+  0%   { transform: scale(0.45); animation-timing-function: var(--ease-breath); }
+  25%  { transform: scale(1);    animation-timing-function: linear; }
+  50%  { transform: scale(1);    animation-timing-function: var(--ease-breath); }
+  75%  { transform: scale(0.45); animation-timing-function: linear; }
+  100% { transform: scale(0.45); }
+}
+
+.read { text-align: center; }
+.phase { font-family: var(--font-voice); font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); }
+.count { font-family: var(--font-voice); font-size: var(--fs-figure); line-height: var(--lh-figure); font-weight: var(--fw-semibold); }
+.of { color: var(--ink-2); font-size: var(--fs-label); line-height: var(--lh-label); margin-left: var(--sp-1); font-family: var(--font-ui); font-weight: var(--fw-regular); }
+.round { margin-top: var(--sp-1); color: var(--ink-2); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: var(--fw-semibold); }
+
+.actions { width: 100%; max-width: 420px; margin-top: var(--sp-4); display: grid; gap: var(--sp-2); }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; min-height: 52px; padding: 0 var(--sp-6);
+  border: 1px solid var(--edge); border-radius: var(--r-pill); background: transparent;
+  font-size: var(--fs-body); line-height: var(--lh-label); font-weight: var(--fw-bold);
+  transition: background var(--dur-fast) var(--ease-std), transform var(--dur-press) var(--ease-std);
+}
+.btn { border-color: var(--outline); }
+.btn.text { min-height: var(--target); border-color: transparent; color: var(--ink-2); font-weight: var(--fw-semibold); }
+
+.settings { width: 100%; max-width: 420px; margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.settings li + li { border-top: 1px solid var(--outline-soft); }
+.set {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 0 var(--sp-3);
+  border: 0; background: transparent; text-align: left;
+}
+.set .l { flex: 1; font-size: var(--fs-body); font-weight: var(--fw-regular); }
+.set .v { font-size: var(--fs-label); color: var(--ink-2); min-width: 24px; text-align: right; }
+.track { flex: none; position: relative; width: 52px; height: 32px; border: 2px solid var(--outline); border-radius: var(--r-pill); background: var(--sky-base); transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std); }
+.track::after { content: ""; position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink-3); transition: transform var(--dur-fast) var(--ease-std), background var(--dur-fast) var(--ease-std); }
+.set[aria-checked="true"] .track { background: var(--primary); border-color: var(--primary); }
+.set[aria-checked="true"] .track::after { transform: translateX(20px); background: var(--on-primary); }
+
+@media (hover: hover) {
+  .help:hover, .btn:hover { background: var(--surface); }
+}
+.help:active, .btn:active { transform: scale(0.98); }
+@media (max-width: 380px) {
+  .topbar { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  main { padding: 0 var(--sp-3); }
+  .help { padding-right: var(--sp-3); }
+  .star { width: 224px; height: 224px; }
+  .stage { min-height: 200px; }
+}
+/* Reduced motion: the star does not scale (it stays at one fixed mid size, no transform animation).
+   The phase word and the second count still change once a second, so the exercise stays followable
+   by text alone. In Flutter: if MediaQuery.disableAnimations, skip the ScaleTransition and keep the Text updates. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body class="running">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="halo5"><stop offset="0" style="stop-color:var(--ink);stop-opacity:var(--halo-strength)"/><stop offset="1" style="stop-color:var(--ink);stop-opacity:0"/></radialGradient></defs>
+</svg>
+
+<header class="topbar">
+  <h1>Box breathing</h1>
+  <a class="help" href="#emergency"><span class="ic" aria-hidden="true">support</span>Get help</a>
+</header>
+
+<main>
+  <p class="rule">In 4, hold 4, out 4, hold 4</p>
+  <div class="stage" aria-hidden="true">
+    <div class="star" id="star"><svg viewBox="0 0 260 260" focusable="false"><circle cx="130" cy="130" r="124" fill="url(#halo5)"/><path d="M130 53Q130 130 207 130Q130 130 130 207Q130 130 53 130Q130 130 130 53Z" class="m5"/><circle cx="130" cy="130" r="36.6" class="m5"/></svg></div>
+  </div>
+  <div class="read">
+    <p class="phase" id="phase" role="status" aria-live="polite">Breathe in</p>
+    <p class="count" aria-hidden="true"><span id="count">2</span><span class="of">of 4</span></p>
+    <p class="round" id="round">Round 3 of 8</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="pause" type="button"><span class="ic" aria-hidden="true" id="pause-ic">pause</span><span id="pause-t">Pause</span></button>
+    <button class="btn text" type="button">End session</button>
+  </div>
+
+  <ul class="settings" aria-label="Settings">
+    <li><button class="set" type="button" role="switch" aria-checked="false"><span class="l">Sound</span><span class="v">Off</span><span class="track" aria-hidden="true"></span></button></li>
+    <li><button class="set" type="button" role="switch" aria-checked="true"><span class="l">Vibration</span><span class="v">On</span><span class="track" aria-hidden="true"></span></button></li>
+  </ul>
+</main>
+
+<script>
+(function () {
+  var W = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
+  var t = 2 * 16 + 1.5;           // start: round 3, Breathe in, second 2 of 4
+  var running = true, last = performance.now();
+  var body = document.body, ph = document.getElementById('phase'), ct = document.getElementById('count'), rd = document.getElementById('round');
+  function draw() {
+    var r = Math.floor(t / 16) % 8 + 1, p = Math.floor((t % 16) / 4), s = Math.floor(t % 4) + 1;
+    if (ph.textContent !== W[p]) ph.textContent = W[p];
+    ct.textContent = s; rd.textContent = 'Round ' + r + ' of 8';
+  }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var holdUntil = reduce ? performance.now() + 30000 : 0; // mockup only: keeps the captured still on round 3 for 30 s
+  setInterval(function () {
+    var n = performance.now(), dt = (n - last) / 1000; last = n;
+    if (!running || n < holdUntil) return;
+    t += dt; draw();
+  }, 100);
+  document.getElementById('pause').addEventListener('click', function () {
+    running = !running; last = performance.now();
+    body.classList.toggle('paused', !running);
+    document.getElementById('pause-t').textContent = running ? 'Pause' : 'Resume';
+    document.getElementById('pause-ic').textContent = running ? 'pause' : 'play_arrow';
+  });
+  document.querySelectorAll('.set').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-checked') !== 'true';
+      b.setAttribute('aria-checked', on); b.querySelector('.v').textContent = on ? 'On' : 'Off';
+    });
+  });
+})();
+</script>
+</body>
+</html>

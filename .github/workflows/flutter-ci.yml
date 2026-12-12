@@ -6,7 +6,24 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
+  edge-function-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Deno test (Edge Function crisis check and body validation)
+        run: deno test --allow-read=supabase/functions/_shared supabase/functions/_shared/
+
   build-test:
     runs-on: ubuntu-latest
     steps:
